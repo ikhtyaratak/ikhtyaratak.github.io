@@ -212,7 +212,7 @@ const AR=window.AREAS;
 const IM=p=>p.img||((window.IMGS||{})[p.id]||"");
 let LIVE=null;
 const key=(p,o)=>p.id+"|"+o.join("|");
-const vars=p=>{if(!LIVE)return p.variants;const f=p.variants.map(v=>[v[0],LIVE[key(p,v[0])]||0]).filter(v=>v[1]>0);return f.length?f:p.variants.filter(v=>v[1]>0)};
+const vars=p=>{const av=v=>v[1]==null||v[1]>0;if(!LIVE)return p.variants.filter(av);const f=p.variants.map(v=>{const k=key(p,v[0]);return[v[0],k in LIVE?(LIVE[k]||0):(v[1]==null?null:(v[1]||0))]}).filter(av);return f.length?f:p.variants.filter(av)};
 const liveStock=p=>{if(!LIVE)return p.stock||1;let s=0,hit=0;(p.variants||[]).forEach(v=>{const k=key(p,v[0]);if(k in LIVE)hit++;s+=Number(LIVE[k])||0});return hit?s:(p.stock||1)};
 async function loadStock(){try{const r=await fetch(C.STOCK_URL+"&_="+Date.now());const t=await r.text();const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));const m={};j.table.rows.forEach(x=>{if(x.c[0]&&x.c[1]){const c=x.c[1];const v=(c.v!=null?c.v:(c.f!=null?Number(c.f):0));m[x.c[0].v]=v}});if(Object.keys(m).length){LIVE=m;window.LIVE=m;return true}}catch(e){}return false}
 let cart=[];try{cart=JSON.parse(localStorage.getItem("cart")||"[]")}catch(e){}
@@ -221,7 +221,7 @@ const fmt=n=>n.toLocaleString("ar-EG")+" "+C.CURRENCY;
 let cat="";let grp="";let sub="الكل";let sub3="الكل";let sortMode="new";let prange="";
 const PV=()=>P.filter(p=>!LIVE||vars(p).length>0);
 const CNT={};let IDX=null; const LOADED=new Set(); let ALLLOADED=false;
-const DV="vs101";;
+const DV="vs102";;
 async function loadCat(f){if(!f||LOADED.has(f))return;LOADED.add(f);try{const r=await fetch("data/"+f+"?v="+DV,{cache:"force-cache"});const items=await r.json();items.forEach(p=>{if(p.desc){window.DESC[p.id]=p.desc}if(!P.some(x=>x.id===p.id))P.push(p)})}catch(e){LOADED.delete(f)}}
 function loadSection(c){const fs=(c.f?[c.f]:[]).concat(c.fs||[]);return Promise.all(fs.map(loadCat))}
 async function ensure(id){if(P.some(p=>p.id===id))return true;const f=IDX&&IDX.map&&IDX.map[id];if(!f)return false;await loadCat(f);cats();grid();return P.some(p=>p.id===id)}
@@ -283,7 +283,7 @@ const sels=[...document.querySelectorAll("#pm select")];
 function fill(i){const prefix=sels.slice(0,i).map(s=>s.value);const vals=[...new Set(vars(p).filter(v=>prefix.every((x,j)=>v[0][j]===x)).map(v=>v[0][i]))];const cur=sels[i].value;sels[i].innerHTML=vals.map(x=>`<option value="${x}" ${x===cur?"selected":""}>${x==="default"?"عادي":x==="One size"?"مقاس واحد":x.replace(/^\./,"")}<\/option>`).join("");if(i+1<sels.length)fill(i+1);}
 sels.forEach((s,i)=>s.onchange=()=>{if(i+1<sels.length)fill(i+1)});fill(0);
 $("#add").onclick=()=>{const opts={};sels.forEach(s=>opts[names[+s.dataset.i]]=s.value);const vr=vars(p).find(v=>names.every((n,j)=>v[0][j]===opts[n]));const q=Math.max(1,Math.min(10,Math.floor(+$("#qty").value)||1));if(!vr){$("#pmsg").textContent="الاختيار ده مش متاح.";return}
-const inCart=cart.filter(c=>c.id===id&&names.every(n=>c.opts[n]===opts[n])).reduce((s,c)=>s+c.q,0);if(inCart+q>Math.min(10,vr[1])){$("#pmsg").textContent="الكمية المتاحة من الاختيار ده محدودة.";return}
+const inCart=cart.filter(c=>c.id===id&&names.every(n=>c.opts[n]===opts[n])).reduce((s,c)=>s+c.q,0);if(inCart+q>(vr[1]==null?10:Math.min(10,vr[1]))){$("#pmsg").textContent="الكمية المتاحة من الاختيار ده محدودة.";return}
 cart.push({id,opts,q});save();closeM();renderCart();$("#cart").classList.add("open");};}
 function closeM(){$("#pm").classList.remove("open")}
 const total=()=>cart.reduce((s,i)=>{const p=P.find(x=>x.id===i.id);return p?s+price(p)*i.q:s},0);
@@ -295,9 +295,9 @@ g.onchange=()=>{$("#area").innerHTML="<option value=''>اختار المنطقة
 async function submit(e){e.preventDefault();const f=e.target;const phone=f.phone.value.replace(/\s/g,"");
 if(!/^01[0125][0-9]{8}$/.test(phone)){$("#msg").textContent="رقم الموبايل لازم يبقى 11 رقم ويبدأ بـ 01.";return}
 if(!cart.length||!f.gov.value||!f.area.value){$("#msg").textContent="اختار المحافظة والمنطقة.";return}
-await loadStock();for(const i of cart){const p=P.find(x=>x.id===i.id);const vr=vars(p).find(v=>p.optnames.every((n,j)=>v[0][j]===i.opts[n]));if(!vr||vr[1]<i.q){$("#msg").textContent="للأسف \""+p.name+"\" ("+Object.values(i.opts).map(v=>v==="default"?"عادي":v==="One size"?"مقاس واحد":v).join(" - ")+") مبقاش متاح بالكمية دي. شيله من السلة أو غيّر الاختيار.";return}}
+await loadStock();for(const i of cart){const p=P.find(x=>x.id===i.id);const vr=vars(p).find(v=>p.optnames.every((n,j)=>v[0][j]===i.opts[n]));if(!vr||(vr[1]!=null&&vr[1]<i.q)){$("#msg").textContent="للأسف \""+p.name+"\" ("+Object.values(i.opts).map(v=>v==="default"?"عادي":v==="One size"?"مقاس واحد":v).join(" - ")+") مبقاش متاح بالكمية دي. شيله من السلة أو غيّر الاختيار.";return}}
 const base="E"+Date.now().toString(36).toUpperCase();const sup=i=>P.find(x=>x.id===i.id).supplier||"Angazny";const groups=[...new Set(cart.map(sup))];
-const orders=groups.map((g,k)=>{const its=cart.filter(i=>sup(i)===g);return{orderId:groups.length>1?base+"-"+(k+1):base,supplier:g,time:new Date().toISOString(),name:f.name.value.trim(),phone,governorate:f.gov.value,area:f.area.value,address:f.address.value.trim(),notes:f.notes.value.trim(),source:f.source?f.source.value:"",items:its.map(i=>{const p=P.find(x=>x.id===i.id);return{productId:p.sid||p.id,supplier:g,name:p.name,options:i.opts,qty:i.q,unitPrice:price(p),angaznyPrice:curBase(p)}}),total:its.reduce((t,i)=>t+price(P.find(p=>p.id===i.id))*i.q,0),payment:"الدفع عند الاستلام"}});const id=orders.map(o=>o.orderId).join(" + ");
+const orders=groups.map((g,k)=>{const its=cart.filter(i=>sup(i)===g);return{orderId:groups.length>1?base+"-"+(k+1):base,supplier:g,time:new Date().toISOString(),name:f.name.value.trim(),phone,governorate:f.gov.value,area:f.area.value,address:f.address.value.trim(),notes:f.notes.value.trim(),source:f.source?f.source.value:"",items:its.map(i=>{const p=P.find(x=>x.id===i.id);return{productId:p.sid||p.id,supplier:g,name:p.name,options:i.opts,qty:i.q,unitPrice:price(p),angaznyPrice:curBase(p),unknownQty:p.uq?true:false}}),total:its.reduce((t,i)=>t+price(P.find(p=>p.id===i.id))*i.q,0),payment:"الدفع عند الاستلام"}});const id=orders.map(o=>o.orderId).join(" + ");
 const btn=$("#send");btn.disabled=true;btn.textContent="جاري الإرسال...";
 try{if(!C.ORDERS_URL)throw new Error("no url");for(const order of orders){await fetch(C.ORDERS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)})}
 cart=[];save();renderCart();$("#checkout").classList.remove("open");$("#done").innerHTML=`<div class="mbox"><h2>تم استلام طلبك ✔<\/h2><p>رقم الطلب: <b>${id}<\/b><\/p><p>هنتواصل معاك على ${phone} لتأكيد الطلب، والدفع عند الاستلام. لو محتاج أي حاجة كلمنا على <a href="${C.MESSENGER}">ماسنجر<\/a>.<\/p><button class="btn" data-close>تمام<\/button><\/div>`;$("#done").classList.add("open");f.reset();
