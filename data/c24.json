@@ -703,31 +703,6 @@
   "sub": "محافظ رجالي"
  },
  {
-  "id": "22569",
-  "sid": "0617955f-a3b3-42a0-bc8f-8e80af003aa9",
-  "supplier": "Dropzawy",
-  "name": "حقيبة كروس جلد بني",
-  "cat": "شنط يد وكروس حريمي",
-  "base": 185,
-  "comm": 0,
-  "markup": 65,
-  "stock": 15,
-  "img": "img/22569/c.jpg",
-  "gal": [],
-  "optnames": [
-   "الخيار"
-  ],
-  "variants": [
-   [
-    [
-     "default"
-    ],
-    15
-   ]
-  ],
-  "sub": "شنط كروس"
- },
- {
   "id": "22571",
   "sid": "082a1465-7fcf-437d-8a25-dea0fdd38cd3",
   "supplier": "Dropzawy",
@@ -2804,31 +2779,6 @@
    ]
   ],
   "sub": "شنط توت وحمل"
- },
- {
-  "id": "22665",
-  "sid": "48765490-5361-489b-9aae-f865bb742541",
-  "supplier": "Dropzawy",
-  "name": "حقيبة توت بيج كبيرة",
-  "cat": "شنط يد وكروس حريمي",
-  "base": 280,
-  "comm": 0,
-  "markup": 98,
-  "stock": 15,
-  "img": "img/22665/c.jpg",
-  "gal": [],
-  "optnames": [
-   "الخيار"
-  ],
-  "variants": [
-   [
-    [
-     "default"
-    ],
-    15
-   ]
-  ],
-  "sub": "شنط كتف"
  },
  {
   "id": "22666",
@@ -8120,7 +8070,7 @@
   "id": "22903",
   "sid": "e740fc58-0f11-4d2e-843b-79ba78cc2ee5",
   "supplier": "Dropzawy",
-  "name": "حقيبة كتف بسلسلة بيج",
+  "name": "حقيبة كتف بسلسلة بيج بسلسلة بلونها",
   "cat": "شنط يد وكروس حريمي",
   "base": 169,
   "comm": 0,
@@ -8464,38 +8414,13 @@
   "id": "22921",
   "sid": "f41c8c92-749f-4180-9ee5-5d6989ccfe77",
   "supplier": "Dropzawy",
-  "name": "حقيبة باكيت جلد بني فاتح",
+  "name": "حقيبة كروس جلد بني فاتح سادة",
   "cat": "شنط يد وكروس حريمي",
   "base": 280,
   "comm": 0,
   "markup": 98,
   "stock": 15,
   "img": "img/22921/c.jpg",
-  "gal": [],
-  "optnames": [
-   "الخيار"
-  ],
-  "variants": [
-   [
-    [
-     "default"
-    ],
-    15
-   ]
-  ],
-  "sub": "شنط كروس"
- },
- {
-  "id": "22922",
-  "sid": "f4a8d12a-506d-46a1-b4ab-a65f2c4eefc2",
-  "supplier": "Dropzawy",
-  "name": "حقيبة كتف فرو أسود",
-  "cat": "شنط يد وكروس حريمي",
-  "base": 430,
-  "comm": 0,
-  "markup": 150,
-  "stock": 15,
-  "img": "img/22922/c.jpg",
   "gal": [],
   "optnames": [
    "الخيار"
