@@ -155,6 +155,12 @@ body.light .banner:hover{box-shadow:0 18px 40px rgba(30,40,60,.25)}
 .sguide table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px}
 .sguide th,.sguide td{border:1px solid var(--line);padding:4px 6px;text-align:center}
 .sguide small{color:var(--mut,#888);display:block;margin-top:4px}
+
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surf);border-top:1px solid var(--line);z-index:55;padding:6px 4px;justify-content:space-around;align-items:center}
+@media (max-width:768px){.bnav{display:flex}body{padding-bottom:64px}}
+.bnav button{background:none;border:0;color:var(--txt);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative;font-family:inherit}
+.bnav .bic{font-size:19px;line-height:1}
+.bnav .bdg{position:absolute;top:-3px;left:6px;background:var(--gold);color:#14284b;border-radius:999px;font-size:10px;min-width:15px;height:15px;line-height:15px;font-weight:700;text-align:center}
 </style>
 
 
@@ -304,7 +310,7 @@ cart.push({id,opts,q});save();closeM();renderCart();$("#cart").classList.add("op
 $("#share").onclick=()=>{const u=location.origin+location.pathname+"?p="+p.id;const b=$("#share");if(navigator.share){navigator.share({title:p.name,url:u}).catch(()=>{})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(()=>{b.textContent="اتنسخ اللينك ✔";setTimeout(()=>{b.textContent="مشاركة 🔗"},1500)}).catch(()=>{prompt("انسخ اللينك:",u)})}else{prompt("انسخ اللينك:",u)}};}
 function closeM(){$("#pm").classList.remove("open")}
 const total=()=>[...new Set(cart.map(c=>c.id))].reduce((s,id)=>{const p=P.find(x=>x.id===id);return p?s+ptotal(p,pq(id)):s},0);
-function renderCart(){$("#cc").textContent=cart.reduce((s,i)=>s+i.q,0);
+function renderCart(){const _cq=cart.reduce((s,i)=>s+i.q,0);$("#cc").textContent=_cq;const _b=document.getElementById("bncc");if(_b)_b.textContent=_cq;
 $("#items").innerHTML=cart.length?cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);if(!p)return "";return `<div class="ci"><img src="${IM(p)}" alt=""><div><b>${p.name}<\/b><small>${Object.entries(i.opts).map(([k,v])=>k+": "+(v==="default"?"عادي":v==="One size"?"مقاس واحد":String(v).replace(/^\./,""))).join(" · ")}<\/small><small>${i.q} × ${fmt(price(p))}${ptotal(p,pq(i.id))<price(p)*pq(i.id)?" · عرض "+pq(i.id)+" قطع بـ "+fmt(ptotal(p,pq(i.id)))+" إجمالي":""}<\/small><\/div><button class="x2" data-rm="${n}">حذف<\/button><\/div>`}).join(""):"<p class='empty'>السلة فاضية.<\/p>";
 $("#tot").textContent=fmt(total());$("#co").disabled=!cart.length;}
 function form(){const g=$("#gov");g.innerHTML="<option value=''>اختار المحافظة<\/option>"+Object.keys(AR).map(x=>`<option>${x}<\/option>`).join("");
@@ -333,6 +339,14 @@ function boot(){
     host.parentNode.insertBefore(qi,host);
   }
   const tb=document.getElementById("themebtn");if(tb)tb.onclick=()=>{const l=document.body.classList.toggle("light");tb.textContent=l?"🌙":"☀️";try{localStorage.setItem("ik8theme",l?"light":"dark")}catch(e){}};
+  if(!document.getElementById("bnav")){
+    const bn=document.createElement("div");bn.className="bnav";bn.id="bnav";
+    bn.innerHTML='<button data-home><span class="bic">\u{1F3E0}</span>\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629</button><button id="bncat"><span class="bic">\u{1F5C2}</span>\u0627\u0644\u0623\u0642\u0633\u0627\u0645</button><button id="bnq"><span class="bic">\u{1F50D}</span>\u0628\u062D\u062B</button><button id="bncart"><span class="bic">\u{1F6D2}</span>\u0627\u0644\u0633\u0644\u0629<span class="bdg" id="bncc">0</span></button>';
+    document.body.appendChild(bn);
+    bn.querySelector("#bncat").onclick=()=>{const cb=document.getElementById("catbar")||document.getElementById("cats");if(cb)cb.scrollIntoView({behavior:"smooth",block:"start"})};
+    bn.querySelector("#bnq").onclick=()=>{const q=document.getElementById("q");if(q){q.scrollIntoView({behavior:"smooth"});setTimeout(()=>q.focus(),350)}};
+    bn.querySelector("#bncart").onclick=()=>{document.getElementById("cart").classList.toggle("open")};
+  }
   loadStock().then(ok=>{if(ok){cats();grid();renderCart()}});
   (async()=>{
     try{const r=await fetch("data/cats.json",{cache:"no-store"});IDX=await r.json()}catch(e){IDX=null}
