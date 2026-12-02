@@ -142,6 +142,19 @@ body.light .qbar{box-shadow:0 2px 10px rgba(30,40,60,.08)}
 body.light .banner:hover{box-shadow:0 18px 40px rgba(30,40,60,.25)}
 .docsband,.docsband h2,.cta,.cta h2{color:#f3ecdd}
 .tbtn{font:inherit;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:16px;line-height:1.4;color:var(--txt)}
+
+.rel{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.rel h4{margin:0 0 8px;font-size:14px;color:var(--mut,#888)}
+.relrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.relcard{min-width:104px;max-width:104px;cursor:pointer;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surf)}
+.relcard img{width:104px;height:104px;object-fit:contain;background:#fff;display:block}
+.relcard b{display:block;font-size:11px;font-weight:600;padding:4px 6px 2px;height:32px;overflow:hidden}
+.relcard span{display:block;font-size:11px;color:var(--gold);padding:0 6px 6px;font-weight:700}
+.sguide{margin:8px 0;font-size:13px}
+.sguide summary{cursor:pointer;color:var(--gold);font-weight:600}
+.sguide table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px}
+.sguide th,.sguide td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.sguide small{color:var(--mut,#888);display:block;margin-top:4px}
 </style>
 
 
@@ -277,14 +290,18 @@ else{const cs=sorder.concat([...new Set(spool.map(p=>PSN(p,C0)))].filter(s=>!sor
 paint(sections,empty)}
 function card(p){return `<article class="pcard"><img src="${IM(p)}" alt="${p.name}" loading="lazy" decoding="async"><div class="pb"><h3>${p.name}<\/h3><div class="pr">${pHTML(p)}<\/div>${p.insp?`<span class="insp">معاينة عند الاستلام<\/span>`:""}${vars(p).length?`<button class="btn sm" data-id="${p.id}">اختار واطلب<\/button>`:`<button class="btn sm" disabled>نفذت الكمية<\/button>`}<\/div><\/article>`}
 function loadGal(p){const g=(p.gal||[]).filter(u=>u&&u!==IM(p));const t=document.getElementById("thumbs");if(!t||!g.length)return;const all=[IM(p)].concat(g);t.innerHTML=all.map((u,i)=>`<img src="${u}" data-i="${i}" alt="" class="${i?"":"on"}" loading="lazy" decoding="async">`).join("");t.onclick=e=>{const im=e.target.closest("img");if(!im)return;document.getElementById("mimg").src=all[+im.dataset.i];[...t.children].forEach(c=>c.classList.toggle("on",c===im))}}
+function relHTML(p){try{const sub0=PSN(p,p.cat);let rel=P.filter(x=>x.id!==p.id&&x.cat===p.cat&&PSN(x,p.cat)===sub0&&vars(x).length);if(rel.length<4)rel=rel.concat(P.filter(x=>x.id!==p.id&&x.cat===p.cat&&PSN(x,p.cat)!==sub0&&vars(x).length&&!rel.includes(x)));rel=rel.slice(0,8);if(!rel.length)return "";return `<div class="rel"><h4>منتجات مشابهة<\/h4><div class="relrow">${rel.map(x=>`<div class="relcard" data-id="${x.id}"><img src="${IM(x)}" alt="${x.name}" loading="lazy" decoding="async"><b>${x.name}<\/b><span>${fmt(price(x))}<\/span><\/div>`).join("")}<\/div><\/div>`}catch(e){return ""}}
+function sizeGuide(p){try{const has=(p.optnames||[]).some(n=>/مقاس|حجم|size/i.test(n));if(!has)return "";return `<details class="sguide"><summary>دليل المقاسات (استرشادي)<\/summary><table><tr><th>المقاس<\/th><th>الصدر (سم)<\/th><th>الخصر (سم)<\/th><\/tr><tr><td>S<\/td><td>86-91<\/td><td>71-76<\/td><\/tr><tr><td>M<\/td><td>92-97<\/td><td>77-82<\/td><\/tr><tr><td>L<\/td><td>98-103<\/td><td>83-89<\/td><\/tr><tr><td>XL<\/td><td>104-110<\/td><td>90-97<\/td><\/tr><tr><td>XXL<\/td><td>111-117<\/td><td>98-105<\/td><\/tr><\/table><small>المقاسات استرشادية وممكن تختلف من مورد لآخر.<\/small><\/details>`}catch(e){return ""}}
 function openProduct(id){try{if(window.umami)umami.track("product-view",{id:String(id)})}catch(e){}const p=P.find(x=>x.id===id);const names=p.optnames;
-$("#pm").innerHTML=`<div class="mbox"><button class="x" data-close>×<\/button><img id="mimg" src="${IM(p)}" alt="${p.name}"><div id="thumbs" class="thumbs"><\/div><h2>${p.name}<\/h2><div class="pr">${pHTML(p)}<\/div>${tierQs(p).length?`<div class="tiers" style="background:#ecfdf5;border:1px solid #10b981;border-radius:8px;padding:8px 10px;margin:6px 0;font-weight:600">${tierQs(p).map(q=>`اشتري ${q} قطع بـ ${fmt(ptotal(p,q))} بدل ${fmt(price(p)*q)} (وفّر ${fmt(price(p)*q-ptotal(p,q))})`).join("<br>")}<\/div>`:""}${(window.DESC&&DESC[p.id])?`<div class="desc">${DESC[p.id].replace(/[<>&]/g,"")}<\/div>`:""}<div class="opts">${names.map((k,i)=>`<label>${k}<select data-i="${i}"><\/select><\/label>`).join("")}<label>الكمية<input id="qty" type="number" min="1" max="10" value="1"><\/label><\/div><div id="pmsg" class="err"><\/div><div class="pol" style="margin:10px 0">الدفع عند الاستلام · الشحن عن طريق موردينا المعتمدين خلال 2-5 أيام عمل حسب المحافظة · بعض المنتجات مستوردة · الاستبدال والاسترجاع للعيب أو الغلط حسب سياسة المورد<\/div><button class="btn" id="add">أضف للسلة<\/button><\/div>`;$("#pm").classList.add("open");loadGal(p);
+$("#pm").innerHTML=`<div class="mbox"><button class="x" data-close>×<\/button><img id="mimg" src="${IM(p)}" alt="${p.name}"><div id="thumbs" class="thumbs"><\/div><h2>${p.name}<\/h2><div class="pr">${pHTML(p)}<\/div>${tierQs(p).length?`<div class="tiers" style="background:#ecfdf5;border:1px solid #10b981;border-radius:8px;padding:8px 10px;margin:6px 0;font-weight:600">${tierQs(p).map(q=>`اشتري ${q} قطع بـ ${fmt(ptotal(p,q))} بدل ${fmt(price(p)*q)} (وفّر ${fmt(price(p)*q-ptotal(p,q))})`).join("<br>")}<\/div>`:""}${(window.DESC&&DESC[p.id])?`<div class="desc">${DESC[p.id].replace(/[<>&]/g,"")}<\/div>`:""}<div class="opts">${names.map((k,i)=>`<label>${k}<select data-i="${i}"><\/select><\/label>`).join("")}<label>الكمية<input id="qty" type="number" min="1" max="10" value="1"><\/label><\/div>${sizeGuide(p)}<div id="pmsg" class="err"><\/div><div class="pol" style="margin:10px 0">الدفع عند الاستلام · الشحن عن طريق موردينا المعتمدين خلال 2-5 أيام عمل حسب المحافظة · بعض المنتجات مستوردة · الاستبدال والاسترجاع للعيب أو الغلط حسب سياسة المورد<\/div><button class="btn" id="add">أضف للسلة<\/button> <button class="btn sm" id="share">مشاركة 🔗<\/button>${relHTML(p)}<\/div>`;$("#pm").classList.add("open");$("#pm").scrollTop=0;const _mb=$("#pm .mbox");if(_mb)_mb.scrollTop=0;loadGal(p);
 const sels=[...document.querySelectorAll("#pm select")];
 function fill(i){const prefix=sels.slice(0,i).map(s=>s.value);const vals=[...new Set(vars(p).filter(v=>prefix.every((x,j)=>v[0][j]===x)).map(v=>v[0][i]))];const cur=sels[i].value;sels[i].innerHTML=vals.map(x=>`<option value="${x}" ${x===cur?"selected":""}>${x==="default"?"عادي":x==="One size"?"مقاس واحد":x.replace(/^\./,"")}<\/option>`).join("");if(i+1<sels.length)fill(i+1);}
 sels.forEach((s,i)=>s.onchange=()=>{if(i+1<sels.length)fill(i+1)});fill(0);
 $("#add").onclick=()=>{const opts={};sels.forEach(s=>opts[names[+s.dataset.i]]=s.value);const vr=vars(p).find(v=>names.every((n,j)=>v[0][j]===opts[n]));const q=Math.max(1,Math.min(10,Math.floor(+$("#qty").value)||1));if(!vr){$("#pmsg").textContent="الاختيار ده مش متاح.";return}
 const inCart=cart.filter(c=>c.id===id&&names.every(n=>c.opts[n]===opts[n])).reduce((s,c)=>s+c.q,0);if(inCart+q>(vr[1]==null?10:Math.min(10,vr[1]))){$("#pmsg").textContent="الكمية المتاحة من الاختيار ده محدودة.";return}
-cart.push({id,opts,q});save();closeM();renderCart();$("#cart").classList.add("open");};}
+cart.push({id,opts,q});save();closeM();renderCart();$("#cart").classList.add("open");};
+
+$("#share").onclick=()=>{const u=location.origin+location.pathname+"?p="+p.id;const b=$("#share");if(navigator.share){navigator.share({title:p.name,url:u}).catch(()=>{})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(()=>{b.textContent="اتنسخ اللينك ✔";setTimeout(()=>{b.textContent="مشاركة 🔗"},1500)}).catch(()=>{prompt("انسخ اللينك:",u)})}else{prompt("انسخ اللينك:",u)}};}
 function closeM(){$("#pm").classList.remove("open")}
 const total=()=>[...new Set(cart.map(c=>c.id))].reduce((s,id)=>{const p=P.find(x=>x.id===id);return p?s+ptotal(p,pq(id)):s},0);
 function renderCart(){$("#cc").textContent=cart.reduce((s,i)=>s+i.q,0);
