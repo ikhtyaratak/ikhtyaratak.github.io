@@ -23,12 +23,13 @@ nav{display:flex;gap:20px;font-size:15px;color:var(--txt);align-items:center;fon
 .btn.alt{background:transparent;color:var(--txt);border:2px solid rgba(255,255,255,.25);box-shadow:none}
 .btn.sm{padding:7px 14px;margin-top:auto;font-size:14px}
 .btn:disabled{opacity:.4;transform:none;box-shadow:none}
-.hero{padding:88px 0 56px;text-align:center;position:relative;overflow:hidden}
+.hero{padding:14px 0 4px;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-120px 0 auto;height:420px;background:radial-gradient(60% 100% at 50% 0,rgba(217,168,78,.16),transparent 70%);pointer-events:none}
-.hero h1{font-size:clamp(38px,7vw,68px);color:var(--txt);line-height:1.25;font-weight:900;position:relative}
+.hero h1{font-size:clamp(21px,5.2vw,34px);color:var(--txt);line-height:1.25;font-weight:900;position:relative}
 .hero h1 span{background:linear-gradient(120deg,var(--gold2),var(--gold) 60%,#b07f2e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:580px;margin:16px auto 30px;font-size:18px;color:var(--mut);position:relative}
-.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.hero p{max-width:580px;margin:6px auto 10px;font-size:14px;color:var(--mut);position:relative}
+.trust{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.trust b{font-size:12.5px;font-weight:700;color:var(--txt);background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.hero .btns{display:none;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
 .qbar{display:block;margin:0 auto 18px;padding:13px 24px;width:min(580px,100%);box-sizing:border-box;border:1px solid var(--line);border-radius:999px;font:inherit;background:var(--surf);color:var(--txt);box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .qbar::placeholder{color:var(--mut)}
 .qbar:focus{outline:2px solid rgba(217,168,78,.5)}
@@ -38,6 +39,7 @@ nav{display:flex;gap:20px;font-size:15px;color:var(--txt);align-items:center;fon
 .catbar button:hover{border-color:var(--gold)}
 .catbar button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;border-color:transparent}
 .catbar button.doc{border-color:var(--gold);color:var(--gold2)}
+#why{display:none}
 body.sect #top>.hero,body.sect #why,body.sect #docs,body.sect #policy{display:none}
 #cats{display:none}
 body:not(.sect) .catbar{display:none}
@@ -187,8 +189,8 @@ body.light .banner:hover{box-shadow:0 18px 40px rgba(30,40,60,.25)}
 <nav class="catbar"><div class="wrap" id="catbar"></div></nav>
 <main id="top">
 <div class="wrap hero">
- <h1>اختياراتك<br><span>كل يوم حاجة تستاهل</span></h1>
- <p>بنختار لك منتجات متنوعة تجمع بين الجودة والسعر المناسب. عروض ومنتجات جديدة باستمرار.</p>
+ <h1>اختياراتك <span>كل يوم حاجة تستاهل</span></h1>
+ <p class="trust"><b>الدفع عند الاستلام</b><b>توصيل لكل المحافظات</b><b>منتجات جديدة كل يوم</b></p>
  <div class="btns"><a class="btn" href="#products">شوف المنتجات</a><a class="btn alt" data-ms href="#">كلمنا على ماسنجر</a></div>
 </div>
 <section id="why"><div class="wrap">
@@ -271,7 +273,7 @@ const sc2=$("#subcats2");if(sc2){if(cat==="الكل"||cat===""||sub==="الكل"
 async function homeRows(){try{
 if(cat!==""||grp!==""||Q())return;
 const host=document.getElementById("hrows");if(!host||host.dataset.done)return;host.dataset.done="1";
-const latest=((IDX&&IDX.latest)||[]).slice(0,10);
+const latest=((IDX&&IDX.latest)||[]).slice(0,20);
 const files=[...new Set(latest.map(id=>IDX.map[id]).filter(Boolean))];
 await Promise.all(files.map(loadCat));
 if(cat!==""||grp!==""||Q())return;
@@ -284,9 +286,9 @@ if(cat!==""||grp!==""||Q())return;
 const rv=rvIds.map(id=>P.find(p=>p.id===id)).filter(p=>p&&vars(p).length);
 const deals=PV().filter(p=>!seen.has(p.id)&&tierQs(p).length&&vars(p).length).slice(0,10);
 let h="";
+if(ps.length)h+=`<h3 class="wtitle">وصل حديثًا<\/h3><div class="hrow">${ps.map(card).join("")}<\/div>`;
 if(rv.length)h+=`<h3 class="wtitle">شفت مؤخرًا<\/h3><div class="hrow">${rv.map(card).join("")}<\/div>`;
 if(deals.length>=4)h+=`<h3 class="wtitle">عروض الكميات<\/h3><div class="hrow">${deals.map(card).join("")}<\/div>`;
-if(ps.length)h+=`<h3 class="wtitle">وصل حديثًا<\/h3><div class="hrow">${ps.map(card).join("")}<\/div>`;
 host.innerHTML=h;
 }catch(e){}}
 function renderHome(){const pt=$("#ptools");if(pt)pt.style.display="none";
