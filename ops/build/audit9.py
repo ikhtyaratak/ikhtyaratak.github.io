@@ -16,6 +16,13 @@ import storelib as S
 OUT = '/downloads/audit9'
 STATE = '/downloads/audit9_state.json'
 NB = 19
+SWEEP_WORDING = [
+    (r'100\s*%', '100% claim'),
+    (r'بضمان|\bضمان\b', 'warranty'),
+    (r'أصلي|اصلي|أوريجينال|اوريجينال|\boriginal\b', 'authenticity'),
+    (r'\bJordan\b|\bVersace\b|\bNike\b|\bAdidas\b', 'brand claim'),
+]
+SWEEP_CODE = __import__('re').compile(r'(?<![A-Za-z])(r\d{2,}|[A-Z]{2,}[-_]?\d{2,})(?![A-Za-z])')
 
 def load_state():
     if os.path.exists(STATE):
@@ -43,9 +50,11 @@ def main():
         for s in c.get('subs', []):
             sub_names.add((c['n'], s['n']))
     id_seen = {}
+    name_by_cat = {}
     for _, p in prods:
         pid = str(p.get('id'))
         id_seen[pid] = id_seen.get(pid, 0) + 1
+        name_by_cat.setdefault((p.get('cat'), (p.get('name') or '').strip()), []).append(pid)
     exp_top, exp_sub = {}, {}
     for _, p in prods:
         exp_top[p.get('cat')] = exp_top.get(p.get('cat'), 0) + 1
@@ -56,6 +65,7 @@ def main():
 
     st = load_state()
     t0 = time.time()
+    backlog = st.setdefault('backlog', {'wording': 0, 'codes': 0, 'dupnames': 0, 'seen': []})
     for b in range(NB):
         if b in st['done']:
             continue
@@ -98,6 +108,11 @@ def main():
                     errs.append(('media', pid, f, 'empty %s' % g))
             if p.get('sub') and p.get('cat') in cat_names and (p.get('cat'), p.get('sub')) not in sub_names:
                 errs.append(('catalog', pid, f, 'unknown sub %r' % p.get('sub')))
+            text = ' '.join([str(p.get('name') or ''), str(p.get('desc') or '')])
+            if any(__import__('re').search(rx, text) for rx, _ in SWEEP_WORDING):
+                backlog['wording'] += 1
+            if SWEEP_CODE.search(str(p.get('name') or '')):
+                backlog['codes'] += 1
             if not os.path.exists(os.path.join(S.REPO, 'p', pid, 'index.html')):
                 errs.append(('build', pid, f, 'missing static page p/%s/' % pid))
         if b == NB - 1:
@@ -108,6 +123,7 @@ def main():
                 for s in c.get('subs', []):
                     if s.get('c') != exp_sub.get((c['n'], s['n']), 0):
                         errs.append(('catalog', '-', 'cats.json', 'sub %r count %s != actual %s' % (c['n'] + '/' + s['n'], s.get('c'), exp_sub.get((c['n'], s['n']), 0))))
+            backlog['dupnames'] = sum(1 for v in name_by_cat.values() if len(v) > 1)
             if not dv_ok:
                 errs.append(('build', '-', 'index.html', 'DV does not match data sha %s' % sha))
         with open(os.path.join(OUT, 'batch_%02d.txt' % b), 'w', encoding='utf-8') as f:
@@ -120,6 +136,7 @@ def main():
         if time.time() - t0 > 35:
             print('RESUME LATER (%d/%d batches done, %d errors so far)' % (len(st['done']), NB, st['errors']))
             return 2
+    print('SWEEP BACKLOG (not blocking): wording hits=%d, supplier codes in names=%d, duplicate names in a category=%d' % (backlog['wording'], backlog['codes'], backlog['dupnames']))
     if st['errors'] == 0:
         print('PASS COMPLETE 19/19 batches, 0 errors')
         return 0
