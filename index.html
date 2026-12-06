@@ -270,8 +270,8 @@ try{WISH=new Set(JSON.parse(localStorage.getItem("ik8wish")||"[]"));RV=JSON.pars
 const saveWish=()=>{try{localStorage.setItem("ik8wish",JSON.stringify([...WISH]))}catch(e){}};
 const PV=()=>P.filter(p=>!LIVE||vars(p).length>0);
 const CNT={};let IDX=null; const LOADED=new Set(); let ALLLOADED=false;
-const DV="982f02ff";;
-async function loadCat(f){if(!f||LOADED.has(f))return;LOADED.add(f);try{const r=await fetch("data/"+f+"?v="+DV,{cache:"force-cache"});const items=await r.json();items.forEach(p=>{if(p.desc){window.DESC[p.id]=p.desc}{const ex=P.find(x=>x.id===p.id);if(!ex)P.push(p);else if(p.tiers)ex.tiers=p.tiers}})}catch(e){LOADED.delete(f)}}
+const DV="6ac0d18b";;
+const PARTS={"c7.json":["c7.p1.json","c7.p2.json"],"c10.json":["c10.p1.json","c10.p2.json"],"c11.json":["c11.p1.json","c11.p2.json","c11.p3.json"]};async function loadCat(f){if(!f||LOADED.has(f))return;LOADED.add(f);try{for(const nm of (PARTS[f]||[f])){const r=await fetch("data/"+nm+"?v="+DV,{cache:"force-cache"});const items=await r.json();items.forEach(p=>{if(p.desc){window.DESC[p.id]=p.desc}{const ex=P.find(x=>x.id===p.id);if(!ex)P.push(p);else if(p.tiers)ex.tiers=p.tiers}})}}catch(e){LOADED.delete(f)}}
 function loadSection(c){const fs=(c.f?[c.f]:[]).concat(c.fs||[]);return Promise.all(fs.map(loadCat))}
 async function ensure(id){if(P.some(p=>p.id===id))return true;const f=IDX&&IDX.map&&IDX.map[id];if(!f)return false;await loadCat(f);cats();grid();return P.some(p=>p.id===id)}
 async function loadAll(){if(ALLLOADED||!IDX)return;ALLLOADED=true;await Promise.all([...new Set(Object.values(IDX.map||{}))].map(loadCat));cats();grid()}
@@ -416,7 +416,7 @@ function boot(){
   }
   loadStock().then(ok=>{if(ok){cats();grid();renderCart()}});
   (async()=>{
-    try{const r=await fetch("data/cats.json",{cache:"no-store"});IDX=await r.json()}catch(e){IDX=null}
+    try{const r=await fetch("data/cats.json",{cache:"no-store"});IDX=await r.json();if(IDX&&IDX.mapParts){IDX.map=IDX.map||{};for(const mp of IDX.mapParts){const rr=await fetch("data/"+mp+"?v="+DV,{cache:"force-cache"});Object.assign(IDX.map,await rr.json())}}}catch(e){IDX=null}
     const need=[...new Set(cart.map(i=>(IDX&&IDX.map&&IDX.map[i.id])||null).filter(Boolean))];
     await Promise.all(need.map(loadCat));
     renderCart();cats();grid();
