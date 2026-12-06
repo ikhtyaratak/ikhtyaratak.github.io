@@ -33,6 +33,30 @@ def save(b,path):
     if im.format=='JPEG': open(path,'wb').write(b); return im.size
     im.convert('RGB').save(path,quality=96,subsampling=0); return im.size
 import re as _re
+OFFER = ('عروض نوفمبر','عروض ديسمبر','عروض يناير','عروض الأسبوع','عرض خاص','عرض محدود','عروض خاصة',
+         'تخفيضات','لفترة محدودة','فترة محدودة','حتى نفاذ','نفاذ الكمية','سارية حتى','اطلب الآن',
+         'اشتري الآن','موجود عندنا','اغتنم الفرصة','عرض اليوم فقط','% off','while stock','limited time',
+         'order now','discount code','خصومات')
+OFFER_RE = (_re.compile(r'خصم\s*\d'), _re.compile(r'\d+\s*%\s*(?:خصم|off)'))
+CLAUSE = ('آخر قطعة','الكمية محدودة','كمية محدودة','قبل نفاذ','الآن فقط','لن تتكرر','مش هتتكرر','بادر بالطلب')
+def is_offer(sent):
+    low = sent.lower()
+    if any(k in low for k in OFFER): return True
+    return any(r.search(low) for r in OFFER_RE)
+def clean_desc(d):
+    """drop supplier offer / countdown / urgency wording from a description"""
+    d = (d or '').replace('\\',' ').replace('\n',' ')
+    d = ' '.join(d.split())
+    out = []
+    for sent in _re.split(r'(?<=[.!؟])\s+', d):
+        if not sent.strip(): continue
+        if is_offer(sent): continue
+        if any(k in sent for k in CLAUSE):
+            keep = [c for c in sent.split('،') if not any(k in c for k in CLAUSE)]
+            sent = '، '.join(c.strip() for c in keep if c.strip()).strip(' ،')
+            if not sent: continue
+        out.append(sent)
+    return ' '.join(out).strip()
 def tags(p):
     cl=lambda t:_re.sub(r'[^\w\u0600-\u06FF ]','',t or '').split()
     nm=cl(p['name'])
@@ -62,8 +86,7 @@ for i in ids:
     s=int(float(p['base'])+float(p['markup']))
     parts=[p['name']]
     if p.get('desc'):
-        d=(p.get('desc') or '').replace('\\',' ').replace('\n',' ')
-        d=' '.join(d.split())[:200].strip()
+        d=clean_desc(p.get('desc'))[:200].strip()
         if d: parts.append(d)
     parts += [f"السعر: {s} جنيه", "الدفع عند الاستلام",
               "على الموقع أكتر من 200 منتج في كل الأقسام",
