@@ -87,6 +87,7 @@ for i in ids:
     parts=[p['name']]
     if p.get('desc'):
         d=clean_desc(p.get('desc'))[:200].strip()
+        if d and d.strip()==(p['name'] or '').strip(): d=''
         if d: parts.append(d)
     parts += [f"السعر: {s} جنيه", "الدفع عند الاستلام",
               "على الموقع أكتر من 200 منتج في كل الأقسام",
