@@ -25,6 +25,7 @@ body{font-family:"Cairo","Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:auto;padding:0 20px}
 header{background:rgba(12,17,24,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+.annbar{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#1a1206;text-align:center;font-weight:800;font-size:14px;padding:9px 14px;letter-spacing:.2px}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;color:var(--txt);letter-spacing:.3px}
 .logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#d9a84e,#9c6f24);box-shadow:0 4px 16px rgba(217,168,78,.35)}
@@ -194,6 +195,7 @@ body.light .banner:hover{box-shadow:0 18px 40px rgba(30,40,60,.25)}
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ec85c28-adb5-496b-a283-51b3b0231358"></script>
 </head>
 <body>
+<div class="annbar">شحن مجاني فوق ٥٠٠ جنيه — الدفع عند الاستلام</div>
 <header><div class="wrap">
  <a class="brand" href="#top"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 9h14l-1.2 11H6.2L5 9Z" fill="#f08a24"/><path d="M9 9V7a3 3 0 0 1 6 0v2" stroke="#14284b" stroke-width="2" stroke-linecap="round"/></svg></span>اختياراتك</a>
  <nav><a href="#products">المنتجات</a><a href="#policy">التوصيل والاسترجاع</a><button class="tbtn" id="themebtn" title="تبديل الوضع الليلي/النهاري">☀️</button><button class="cartbtn" id="cartbtn">السلة (<span id="cc">0</span>)</button></nav>
@@ -276,7 +278,7 @@ try{WISH=new Set(JSON.parse(localStorage.getItem("ik8wish")||"[]"));RV=JSON.pars
 const saveWish=()=>{try{localStorage.setItem("ik8wish",JSON.stringify([...WISH]))}catch(e){}};
 const PV=()=>P.filter(p=>!LIVE||vars(p).length>0);
 const CNT={};let IDX=null; const LOADED=new Set(); let ALLLOADED=false;
-const DV="fd166384";;
+const DV="a3c71e9b";;
 const PARTS={"c7.json":["c7.p1.json","c7.p2.json"],"c10.json":["c10.p1.json","c10.p2.json"],"c11.json":["c11.p1.json","c11.p2.json","c11.p3.json"],"c236.json":["c236.p1.json","c236.p2.json"],"c12.json":["c12.p1.json","c12.p2.json"],"c13.json":["c13.p1.json","c13.p2.json","c13.p3.json"],"c24.json":["c24.p1.json","c24.p2.json"],"c18.json":["c18.p1.json","c18.p2.json"],"c8.json":["c8.p1.json","c8.p2.json","c8.p3.json"],"c14.json":["c14.p1.json","c14.p2.json"],"c15.json":["c15.p1.json","c15.p2.json"],"c214.json":["c214.p1.json","c214.p2.json"]};async function loadCat(f){if(!f||LOADED.has(f))return;LOADED.add(f);try{for(const nm of (PARTS[f]||[f])){const r=await fetch("data/"+nm+"?v="+DV,{cache:"force-cache"});const items=await r.json();items.forEach(p=>{if(p.desc){window.DESC[p.id]=p.desc}{const ex=P.find(x=>x.id===p.id);if(!ex)P.push(p);else if(p.tiers)ex.tiers=p.tiers}})}}catch(e){LOADED.delete(f)}}
 function loadSection(c){const fs=(c.f?[c.f]:[]).concat(c.fs||[]);return Promise.all(fs.map(loadCat))}
 async function ensure(id){if(P.some(p=>p.id===id))return true;const f=IDX&&IDX.map&&IDX.map[id];if(!f)return false;await loadCat(f);cats();grid();return P.some(p=>p.id===id)}
