@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /build/
+
+Sitemap: https://ikhtyaratak.github.io/sitemap.xml
