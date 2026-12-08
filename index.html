@@ -375,7 +375,7 @@ $("#add").onclick=()=>{const opts={};sels.forEach(s=>opts[names[+s.dataset.i]]=s
 const inCart=cart.filter(c=>c.id===id&&names.every(n=>c.opts[n]===opts[n])).reduce((s,c)=>s+c.q,0);if(inCart+q>(vr[1]==null?10:Math.min(10,vr[1]))){$("#pmsg").textContent="الكمية المتاحة من الاختيار ده محدودة.";return}
 cart.push({id,opts,q});save();closeM();renderCart();$("#cart").classList.add("open");};
 
-$("#share").onclick=()=>{const u=location.origin+location.pathname+"?p="+p.id;const b=$("#share");if(navigator.share){navigator.share({title:p.name,url:u}).catch(()=>{})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(()=>{b.textContent="اتنسخ اللينك ✔";setTimeout(()=>{b.textContent="مشاركة 🔗"},1500)}).catch(()=>{prompt("انسخ اللينك:",u)})}else{prompt("انسخ اللينك:",u)}};}
+$("#share").onclick=()=>{const u=location.origin+"/p/"+p.id+"/";const b=$("#share");if(navigator.share){navigator.share({title:p.name,url:u}).catch(()=>{})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(()=>{b.textContent="اتنسخ اللينك ✔";setTimeout(()=>{b.textContent="مشاركة 🔗"},1500)}).catch(()=>{prompt("انسخ اللينك:",u)})}else{prompt("انسخ اللينك:",u)}};}
 function closeM(){$("#pm").classList.remove("open")}
 const total=()=>[...new Set(cart.map(c=>c.id))].reduce((s,id)=>{const p=P.find(x=>x.id===id);return p?s+ptotal(p,pq(id)):s},0);
 function renderCart(){const _cq=cart.reduce((s,i)=>s+i.q,0);$("#cc").textContent=_cq;const _b=document.getElementById("bncc");if(_b)_b.textContent=_cq;
