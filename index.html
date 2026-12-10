@@ -281,7 +281,7 @@ try{WISH=new Set(JSON.parse(localStorage.getItem("ik8wish")||"[]"));RV=JSON.pars
 const saveWish=()=>{try{localStorage.setItem("ik8wish",JSON.stringify([...WISH]))}catch(e){}};
 const PV=()=>P.filter(p=>!LIVE||vars(p).length>0);
 const CNT={};let IDX=null; const LOADED=new Set(); let ALLLOADED=false;
-const DV="a2df7a11";;
+const DV="2c3f40de";;
 const PARTS={"c7.json":["c7.p1.json","c7.p2.json"],"c10.json":["c10.p1.json","c10.p2.json"],"c11.json":["c11.p1.json","c11.p2.json","c11.p3.json"],"c236.json":["c236.p1.json","c236.p2.json"],"c12.json":["c12.p1.json","c12.p2.json"],"c13.json":["c13.p1.json","c13.p2.json","c13.p3.json"],"c24.json":["c24.p1.json","c24.p2.json"],"c18.json":["c18.p1.json","c18.p2.json"],"c8.json":["c8.p1.json","c8.p2.json","c8.p3.json"],"c14.json":["c14.p1.json","c14.p2.json"],"c15.json":["c15.p1.json","c15.p2.json"],"c214.json":["c214.p1.json","c214.p2.json"]};const LOADP={};async function loadCat(f){if(!f)return;if(LOADED.has(f)){if(LOADP[f])await LOADP[f];return}LOADED.add(f);LOADP[f]=(async()=>{try{for(const nm of (PARTS[f]||[f])){const r=await fetch("data/"+nm+"?v="+DV,{cache:"force-cache"});const items=await r.json();items.forEach(p=>{if(!p.variants||!p.variants.length){p.optnames=["الخيار"];p.variants=[[["default"],null]]}});items.forEach(p=>{if(p.desc){window.DESC[p.id]=p.desc}{const ex=P.find(x=>x.id===p.id);if(!ex)P.push(p);else if(p.tiers)ex.tiers=p.tiers}})}}catch(e){LOADED.delete(f)}})();await LOADP[f];delete LOADP[f]}
 function loadSection(c){const fs=(c.f?[c.f]:[]).concat(c.fs||[]);return Promise.all(fs.map(loadCat))}
 async function ensure(id){if(P.some(p=>p.id===id))return true;const f=IDX&&IDX.map&&IDX.map[id];if(!f)return false;await loadCat(f);cats();grid();return P.some(p=>p.id===id)}
