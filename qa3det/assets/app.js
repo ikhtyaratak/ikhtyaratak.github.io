@@ -22,10 +22,10 @@
 
   var form=document.querySelector('form.order');
   if(form){
-    var price=parseInt(form.dataset.price,10)||0;
+    var price=parseFloat(form.dataset.price)||0;
     var gov=form.querySelector('select[name=gov]'), tot=document.getElementById('tot');
     var bd=document.getElementById('bdown');
-    function fmt(n){ return n.toLocaleString('en-US'); }
+    function fmt(n){ return n.toLocaleString('en-US',{maximumFractionDigits:2}); }
     function upd(){
       if(!tot) return;
       if(!gov || !gov.value){
@@ -33,7 +33,7 @@
         if(bd) bd.textContent='سعر المنتج '+fmt(price)+' ج.م + الشحن حسب المحافظة (بيتضاف بعد اختيار المحافظة).';
         return;
       }
-      var fee=parseInt(gov.selectedOptions[0].dataset.fee,10)||0;
+      var fee=parseFloat(gov.selectedOptions[0].dataset.fee)||0;
       tot.textContent=fmt(price+fee)+' ج.م';
       if(bd) bd.textContent='سعر المنتج '+fmt(price)+' ج.م + شحن '+gov.value+' '+fmt(fee)+' ج.م = '+fmt(price+fee)+' ج.م';
     }
