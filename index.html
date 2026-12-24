@@ -425,7 +425,7 @@ function boot(){
   }
     bn.querySelector("#bnwish").onclick=()=>{wishMode=!wishMode;bn.querySelector("#bnwish").classList.toggle("on",wishMode);if(wishMode){cat="الكل";sub="الكل";sub3="الكل";setURL();cats();grid();loadAll()}else{cats();grid()}};
   }
-  loadStock().then(ok=>{if(ok){cats();grid();renderCart()}});
+  loadStock().then(ok=>{if(ok){cats();grid();renderCart();try{const _u=new URLSearchParams(location.search).get("p");const _pm=document.getElementById("pm");if(_u&&_pm&&_pm.classList.contains("open"))openProduct(_u)}catch(e){}}});
   (async()=>{
     try{const r=await fetch("data/cats.json",{cache:"no-store"});IDX=await r.json();if(IDX&&IDX.mapParts){IDX.map=IDX.map||{};for(const mp of IDX.mapParts){const rr=await fetch("data/"+mp+"?v="+DV,{cache:"force-cache"});Object.assign(IDX.map,await rr.json())}}}catch(e){IDX=null}
     const need=[...new Set(cart.map(i=>(IDX&&IDX.map&&IDX.map[i.id])||null).filter(Boolean))];
