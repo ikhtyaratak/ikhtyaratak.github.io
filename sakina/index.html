@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     الأسعار وبيانات الطلب — غيّر من هنا وبس.
+     كل رقم في الصفحة بيتحدث لوحده من الأرقام دي (مفيش مكان تاني فيه سعر).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<script>
+  const CONFIG = {
+    pricePdf:    149,            // نسخة PDF — السعر العادي
+    pricePrint:  279,            // نسخة مطبوعة حلزوني A4
+    priceBundle: 329,            // باقة: PDF + مطبوع
+    launchPrice: 99,             // سعر إطلاق الـPDF (حط 0 لو مش عايزه يظهر)
+    launchLeft:  20,             // كام نسخة بسعر الإطلاق
+    currency:    'ج.م',
+    whatsapp:    '201027235825', // رقم واتساب الطلبات (دولي بدون +)
+    payWallet:   '01271920277',  // أورنج كاش
+    instapay:    ''              // عنوان إنستاباي — لو فاضي مش هيظهر
+  };
+</script>
+
+<title>سكينة — كتاب تلوين للكبار | ٢٨ لوحة زخرفية أصلية</title>
+<meta name="description" content="كتاب تلوين للكبار بمقاس A4: ٢٨ لوحة مندالا وزخارف إسلامية مرسومة من الصفر، كل لوحة في صفحة لوحدها. نسخة PDF توصلك على واتساب أو نسخة مطبوعة حلزوني.">
+<meta property="og:title" content="سكينة — كتاب تلوين للكبار">
+<meta property="og:description" content="٢٨ لوحة زخرفية أصلية، مقاس A4، كل لوحة في صفحة لوحدها.">
+<meta property="og:image" content="https://ikhtyaratak.github.io/sakina/img/cover.png">
+<meta property="og:type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ec; --cream2:#f3ecdb; --ink:#22282b; --muted:#5f6a6b;
+    --teal:#1f6f6b; --teal-d:#154f4c; --gold:#b9922f; --line:#e2d9c4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:'Cairo','Segoe UI','Noto Naskh Arabic',Tahoma,Arial,sans-serif;
+    line-height:1.75; font-size:17px;
+  }
+  img{max-width:100%; display:block}
+  a{color:var(--teal); text-decoration:none}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--teal); color:#fff; border:0; border-radius:14px;
+    padding:15px 26px; font-family:inherit; font-size:18px; font-weight:800;
+    cursor:pointer; box-shadow:0 6px 18px rgba(31,111,107,.22); transition:.15s;
+  }
+  .btn:hover{background:var(--teal-d); transform:translateY(-1px)}
+  .btn.ghost{background:transparent; color:var(--teal); border:2px solid var(--teal); box-shadow:none}
+  .btn.ghost:hover{background:rgba(31,111,107,.07)}
+  .btn.small{padding:11px 18px; font-size:16px; border-radius:11px}
+
+  /* ── هيدر ── */
+  header{background:var(--cream); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:66px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:900; font-size:22px; letter-spacing:.5px}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--gold)}
+  .nav-links{display:flex; gap:22px; font-size:15px; font-weight:600}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--teal)}
+  @media(max-width:720px){ .nav-links{display:none} }
+
+  /* ── هيرو ── */
+  .hero{padding:54px 0 40px}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:46px; align-items:center}
+  @media(max-width:860px){ .hero-grid{grid-template-columns:1fr; gap:26px} }
+  .kicker{display:inline-block; background:var(--cream2); color:var(--teal-d);
+    border:1px solid var(--line); border-radius:99px; padding:6px 16px; font-size:14px; font-weight:700; margin-bottom:16px}
+  h1{font-size:44px; line-height:1.28; margin:0 0 14px; font-weight:900; letter-spacing:-.3px}
+  h1 em{font-style:normal; color:var(--teal)}
+  .lead{font-size:19px; color:var(--muted); margin:0 0 22px; max-width:30ch}
+  .facts{display:flex; flex-wrap:wrap; gap:9px; margin:0 0 26px; padding:0; list-style:none}
+  .facts li{background:#fff; border:1px solid var(--line); border-radius:10px; padding:7px 14px; font-size:15px; font-weight:600}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .price-note{margin-top:14px; font-size:15px; color:var(--muted)}
+  .price-note b{color:var(--ink); font-size:17px}
+  .cover-wrap{position:relative}
+  .cover-wrap img{border-radius:6px; box-shadow:0 26px 50px rgba(34,40,43,.26), 0 2px 0 #e7dfcd; transform:rotate(-1.2deg)}
+  .launch-badge{
+    z-index:2; position:absolute; top:-14px; left:-14px; background:var(--gold); color:#fff;
+    border-radius:12px; padding:10px 16px; font-weight:800; font-size:15px;
+    box-shadow:0 10px 22px rgba(185,146,47,.35); text-align:center; line-height:1.35;
+  }
+  .launch-badge small{display:block; font-weight:600; font-size:12px; opacity:.95}
+
+  /* ── أقسام ── */
+  section{padding:52px 0; border-top:1px solid var(--line)}
+  h2{font-size:31px; margin:0 0 8px; font-weight:900}
+  .sub{color:var(--muted); margin:0 0 30px; font-size:17px}
+
+  .inside{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  @media(max-width:760px){ .inside{grid-template-columns:1fr} }
+  .inside div{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; font-size:16px}
+  .inside b{display:block; margin-bottom:2px; color:var(--teal-d)}
+
+  /* معرض */
+  .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media(max-width:820px){ .gallery{grid-template-columns:repeat(2,1fr)} }
+  .gallery figure{margin:0; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:zoom-in}
+  .gallery img{width:100%; transition:transform .25s}
+  .gallery figure:hover img{transform:scale(1.03)}
+  .gallery figcaption{font-size:13.5px; color:var(--muted); padding:9px 12px; border-top:1px solid var(--line); text-align:center}
+
+  /* أسعار */
+  .tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch}
+  @media(max-width:860px){ .tiers{grid-template-columns:1fr} }
+  .tier{background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 24px; display:flex; flex-direction:column}
+  .tier.best{border:2px solid var(--teal); box-shadow:0 16px 36px rgba(31,111,107,.13); position:relative}
+  .tier .tag{position:absolute; top:-13px; right:22px; background:var(--teal); color:#fff;
+    font-size:13px; font-weight:800; border-radius:99px; padding:4px 14px}
+  .tier h3{margin:0 0 4px; font-size:21px}
+  .tier .desc{color:var(--muted); font-size:15px; margin:0 0 16px; min-height:44px}
+  .amount{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-size:36px; font-weight:900; color:var(--teal-d); line-height:1.1}
+  .amount s{font-size:18px; color:#9aa3a4; font-weight:600}
+  .per{font-size:13px; color:var(--muted); margin:2px 0 18px}
+  .tier ul{list-style:none; padding:0; margin:0 0 22px; font-size:15.5px}
+  .tier ul li{padding:6px 0 6px 0; border-bottom:1px dashed var(--line)}
+  .tier ul li:last-child{border-bottom:0}
+  .tier .btn{margin-top:auto; width:100%}
+
+  /* خطوات */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:s}
+  @media(max-width:820px){ .steps{grid-template-columns:1fr} }
+  .step{background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px; position:relative}
+  .step:before{counter-increment:s; content:counter(s); position:absolute; top:-16px; right:22px;
+    width:34px; height:34px; border-radius:50%; background:var(--gold); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:900; font-size:17px}
+  .step h4{margin:6px 0 6px; font-size:17.5px}
+  .step p{margin:0; color:var(--muted); font-size:15.5px}
+  .pay-box{margin-top:24px; background:var(--cream2); border:1px dashed var(--teal); border-radius:16px;
+    padding:20px 22px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between}
+  .pay-box .num{font-size:26px; font-weight:900; letter-spacing:1px; direction:ltr; unicode-bidi:embed}
+  .pay-box .lbl{font-size:14px; color:var(--muted)}
+
+  /* أسئلة */
+  details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px}
+  summary{cursor:pointer; font-weight:700; font-size:16.5px; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:before{content:'+'; color:var(--teal); font-weight:900; margin-inline-end:10px}
+  details[open] summary:before{content:'–'}
+  details p{margin:10px 0 0; color:var(--muted); font-size:15.5px}
+
+  /* فوتر + شريط سفلي */
+  footer{background:var(--cream2); border-top:1px solid var(--line); padding:34px 0 90px; font-size:14.5px; color:var(--muted)}
+  .foot{display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center}
+  .sticky{position:fixed; inset-inline:0; bottom:0; background:rgba(250,246,236,.97);
+    border-top:1px solid var(--line); padding:10px 16px; display:none; z-index:50;
+    box-shadow:0 -6px 20px rgba(34,40,43,.08)}
+  .sticky .row{max-width:1080px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .sticky .p{font-size:15px; font-weight:800}
+  .sticky .p small{display:block; font-weight:600; color:var(--muted); font-size:12px}
+  @media(max-width:860px){ .sticky{display:block} }
+
+  /* لايت بوكس */
+  .lb{position:fixed; inset:0; background:rgba(20,24,25,.92); display:none; align-items:center; justify-content:center; z-index:99; padding:20px}
+  .lb.open{display:flex}
+  .lb img{max-height:92vh; width:auto; border-radius:6px}
+  .lb .x{position:absolute; top:18px; left:22px; color:#fff; font-size:34px; cursor:pointer; line-height:1}
+  .hide{display:none !important}
+  @media(max-width:600px){
+    h1{font-size:32px} h2{font-size:26px} .hero{padding:32px 0 26px}
+    .lead{font-size:17px} .amount{font-size:31px}
+    .pay-box{padding:16px 18px} .pay-box .num{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span> سكينة</div>
+    <nav class="nav-links">
+      <a href="#inside">جوه الكتاب</a>
+      <a href="#gallery">صور من الكتاب</a>
+      <a href="#prices">الأسعار</a>
+      <a href="#order">إزاي تطلب</a>
+    </nav>
+    <a class="btn small" data-wa="ask" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══ هيرو ═══ -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">كتاب تلوين للكبار</span>
+      <h1>٢٨ لوحة زخرفية <em>أصلية</em>، لوحة كل يوم</h1>
+      <p class="lead">مندالا وزخارف إسلامية بمقاس A4 — كل لوحة في صفحة لوحدها، وخطوط نظيفة تناسب الألوان الخشبية والفلوماستر.</p>
+      <ul class="facts">
+        <li>٣٢ صفحة</li>
+        <li>٢٨ لوحة</li>
+        <li>مقاس A4</li>
+        <li>طباعة على وش واحد</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" data-wa="ask" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+        <a class="btn ghost" href="#gallery">شوف صور من الكتاب</a>
+      </div>
+      <p class="price-note"><span class="launch-only">نسخة PDF بـ<b><span data-price="launch"></span></b> لأول <span data-launch-left></span> نسخة، وبعدها <b><span data-price="pdf"></span></b> · نسخة مطبوعة بـ<b><span data-price="print"></span></b></span><span data-hide-if-launch>نسخة PDF بـ<b><span data-price="pdf"></span></b> · نسخة مطبوعة بـ<b><span data-price="print"></span></b></span></p>
+    </div>
+    <div class="cover-wrap">
+      <div class="launch-badge launch-only">سعر الإطلاق <small>أول <span data-launch-left></span> نسخة</small></div>
+      <img src="img/cover.png" alt="غلاف كتاب سكينة — كتاب تلوين للكبار">
+    </div>
+  </div>
+</div>
+
+<!-- ═══ جوه الكتاب ═══ -->
+<section id="inside">
+  <div class="wrap">
+    <h2>جوه الكتاب إيه؟</h2>
+    <p class="sub">٣٢ صفحة، مفيش صفحة فاضية ومفيش تكرار.</p>
+    <div class="inside">
+      <div><b>٢٨ لوحة كاملة</b>نجوم ثمانية، بلاطات زليج، أشرطة أرابيسك، عقود محرابية، ومندالا متعددة الطبقات.</div>
+      <div><b>كل لوحة في صفحة لوحدها</b>الطباعة على وش واحد، فالفلومستر والموية ما يبوّش اللي بعدها.</div>
+      <div><b>خطوط واضحة ومساحات واسعة</b>تناسب الألوان الخشبية والفلومستر والفرشاة — مش خطوط رفيعة تتعّب العين.</div>
+      <div><b>صفحة تجربة ألوان</b>في آخر الكتاب تجرّب فيها درجاتك قبل ما تبدأ في لوحة كاملة.</div>
+      <div><b>مرسومة من الصفر</b>كل خط في الكتاب اترسم يدويًا كخط متجه، مفيش أي صورة أو تصميم متاخد من أي مكان.</div>
+      <div><b>مقاس A4</b>تطبعها في أي مكتبة، أو تطلبها مطبوعة ومجلدة حلزوني جاهزة للتلوين.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ معرض ═══ -->
+<section id="gallery">
+  <div class="wrap">
+    <h2>صور من الكتاب</h2>
+    <p class="sub">دوس على أي صورة تكبّرها.</p>
+    <div class="gallery">
+      <figure><img src="img/p1.png" alt="لوحة مندالا من كتاب سكينة" loading="lazy"><figcaption>مندالا — ٨ نجوم</figcaption></figure>
+      <figure><img src="img/p2.png" alt="لوحة مندالا بوردة من كتاب سكينة" loading="lazy"><figcaption>مندالا — وردة متعددة الطبقات</figcaption></figure>
+      <figure><img src="img/p3.png" alt="أشرطة أرابيسك من كتاب سكينة" loading="lazy"><figcaption>أشرطة أرابيسك</figcaption></figure>
+      <figure><img src="img/p4.png" alt="عقد محرابي من كتاب سكينة" loading="lazy"><figcaption>عقد محرابي</figcaption></figure>
+      <figure><img src="img/p5.png" alt="بلاطات زليج من كتاب سكينة" loading="lazy"><figcaption>بلاطات زليج</figcaption></figure>
+      <figure><img src="img/p6.png" alt="زوايا مزخرفة من كتاب سكينة" loading="lazy"><figcaption>زوايا مزخرفة</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ أسعار ═══ -->
+<section id="prices">
+  <div class="wrap">
+    <h2>الصيغ والأسعار</h2>
+    <p class="sub">اختار اللي يناسبك — السعر النهائي ظاهر قدامك، مفيش مفاجآت.</p>
+    <div class="tiers">
+
+      <div class="tier">
+        <h3>نسخة PDF</h3>
+        <p class="desc">توصلك على واتساب فورًا بعد التحويل. تطبعها بنفسك قد ما تحب.</p>
+        <div class="amount"><span class="launch-only" data-price="launch"></span><s class="launch-only" data-price="pdf"></s><span data-hide-if-launch data-price="pdf"></span></div>
+        <p class="per">ملف PDF — ٣٢ صفحة — A4</p>
+        <ul>
+          <li>تسليم فوري على واتساب</li>
+          <li>تطبعها في أي مكتبة</li>
+          <li>نسخة واحدة للاستخدام الشخصي</li>
+        </ul>
+        <a class="btn" data-wa="pdf" href="#" target="_blank" rel="noopener">اطلب PDF</a>
+      </div>
+
+      <div class="tier best">
+        <span class="tag">الأكثر طلبًا</span>
+        <h3>باقة: PDF + مطبوع</h3>
+        <p class="desc">النسخة المطبوعة المجلدة حلزوني في إيدك، والـPDF على تليفونك.</p>
+        <div class="amount"><span data-price="bundle"></span></div>
+        <p class="per">مطبوع A4 حلزوني + ملف PDF</p>
+        <ul>
+          <li>نسخة مطبوعة مجلدة حلزوني</li>
+          <li>ملف PDF توصلك على واتساب</li>
+          <li>توفير عن شراء الاتنين لوحدهم</li>
+        </ul>
+        <a class="btn" data-wa="bundle" href="#" target="_blank" rel="noopener">اطلب الباقة</a>
+      </div>
+
+      <div class="tier">
+        <h3>نسخة مطبوعة</h3>
+        <p class="desc">مطبوعة على ورق A4 ومجلدة حلزوني، جاهزة للتلوين من أول يوم.</p>
+        <div class="amount"><span data-price="print"></span></div>
+        <p class="per">مطبوع A4 حلزوني — التوصيل يتحسب حسب المحافظة</p>
+        <ul>
+          <li>ورق A4 طباعة ليزر</li>
+          <li>تجليد حلزوني يفتح كامل</li>
+          <li>مناسبة كهدية</li>
+        </ul>
+        <a class="btn ghost" data-wa="print" href="#" target="_blank" rel="noopener">اطلب المطبوع</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ الطلب ═══ -->
+<section id="order">
+  <div class="wrap">
+    <h2>إزاي تطلب؟</h2>
+    <p class="sub">٣ خطوات، ومفيش دفع عند الاستلام — التحويل الأول وبعدها التسليم.</p>
+    <div class="steps">
+      <div class="step">
+        <h4>كلّمني على واتساب</h4>
+        <p>ابعت «عايز كتاب سكينة» وحدد الصيغة اللي تختارها.</p>
+      </div>
+      <div class="step">
+        <h4>حوّل المبلغ</h4>
+        <p>تحويل على أورنج كاش على الرقم اللي تحت<span class="instapay-only">، أو على إنستاباي</span>.</p>
+      </div>
+      <div class="step">
+        <h4>استلم</h4>
+        <p>ابعت سكرين شوت التحويل، والـPDF يوصلك على واتساب في نفس اليوم. المطبوع بنتفق على التوصيل.</p>
+      </div>
+    </div>
+
+    <div class="pay-box">
+      <div>
+        <div class="lbl">التحويل على أورنج كاش</div>
+        <div class="num" id="wallet"></div>
+      </div>
+      <div class="instapay-only hide">
+        <div class="lbl">إنستاباي</div>
+        <div class="num" id="instapay"></div>
+      </div>
+      <button class="btn ghost small" id="copyBtn" type="button">انسخ الرقم</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ أسئلة ═══ -->
+<section>
+  <div class="wrap">
+    <h2>أسئلة بتتكرر</h2>
+    <details><summary>الكتاب ده للأطفال ولا للكبار؟</summary><p>للكبار والمراهقين. التصاميم مفصّلة وزخرفية، ومش فيها رسومات أطفال.</p></details>
+    <details><summary>الـPDF بيتبعت إزاي؟</summary><p>على واتساب على نفس الرقم اللي كلّمتني منه، بعد ما التحويل يوصل.</p></details>
+    <details><summary>أقدر أطبعه في البيت؟</summary><p>أيوه. الملف مقاس A4 أبيض وأسود، وبيطلع كويس على أي طابعة ليزر. لو هتطبع على ورق تخين (١٢٠–١٦٠ جم) النتيجة أحسن للألوان.</p></details>
+    <details><summary>النسخة المطبوعة بتوصل إمتى؟</summary><p>بنحددها مع بعض على واتساب حسب المحافظة. التوصيل بيتحسب لوحده.</p></details>
+    <details><summary>ينفع أهديه لحد؟</summary><p>أيوه، والنسخة المطبوعة بتطلع أحلى كهدية. لو عايز أكتر من نسخة مطبوعة كلّمني وأقولك سعر الكمية.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>سكينة</b> — كتاب تلوين للكبار · ٢٨ لوحة زخرفية أصلية</div>
+    <div><a data-wa="ask" href="#" target="_blank" rel="noopener">واتساب</a></div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <div class="row">
+    <div class="p"><span class="launch-only" data-price="launch"></span><span data-hide-if-launch data-price="pdf"></span> <small>نسخة PDF</small></div>
+    <a class="btn small" data-wa="ask" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+  </div>
+</div>
+
+<div class="lb" id="lb"><span class="x" id="lbx">&times;</span><img id="lbimg" alt=""></div>
+
+<script>
+(function(){
+  var fmt = function(n){ return Number(n).toLocaleString('ar-EG'); };
+
+  // ١) الأسعار في كل مكان على الصفحة
+  var map = { pdf: CONFIG.pricePdf, print: CONFIG.pricePrint, bundle: CONFIG.priceBundle, launch: CONFIG.launchPrice };
+  document.querySelectorAll('[data-price]').forEach(function(el){
+    var v = map[el.dataset.price];
+    if (v === undefined) return;
+    el.textContent = fmt(v) + ' ' + CONFIG.currency;
+  });
+
+  // ٢) سعر الإطلاق: يظهر بس لو فيه رقم
+  var hasLaunch = Number(CONFIG.launchPrice) > 0;
+  document.querySelectorAll('.launch-only').forEach(function(el){ if(!hasLaunch) el.classList.add('hide'); });
+  document.querySelectorAll('[data-hide-if-launch]').forEach(function(el){ if(hasLaunch) el.classList.add('hide'); });
+  document.querySelectorAll('[data-launch-left]').forEach(function(el){ el.textContent = fmt(CONFIG.launchLeft); });
+
+  // ٣) أرقام الدفع
+  document.getElementById('wallet').textContent = CONFIG.payWallet;
+  if (CONFIG.instapay) {
+    document.getElementById('instapay').textContent = CONFIG.instapay;
+    document.querySelectorAll('.instapay-only').forEach(function(el){ el.classList.remove('hide'); });
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var b = this;
+    navigator.clipboard.writeText(CONFIG.payWallet).then(function(){
+      b.textContent = 'اتنسخ ✓';
+      setTimeout(function(){ b.textContent = 'انسخ الرقم'; }, 1800);
+    });
+  });
+
+  // ٤) لينكات واتساب برسالة جاهزة
+  var msgs = {
+    ask:    'السلام عليكم، عايز أعرف أكتر عن كتاب «سكينة» للتلوين.',
+    pdf:    'السلام عليكم، عايز أطلب كتاب «سكينة» — نسخة PDF.',
+    print:  'السلام عليكم، عايز أطلب كتاب «سكينة» — نسخة مطبوعة حلزوني.',
+    bundle: 'السلام عليكم، عايز أطلب كتاب «سكينة» — الباقة (PDF + مطبوع).'
+  };
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    var t = msgs[a.dataset.wa] || msgs.ask;
+    a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
+  });
+
+  // ٥) تكبير الصور
+  var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+  document.querySelectorAll('.gallery img').forEach(function(img){
+    img.addEventListener('click', function(){ lbimg.src = img.src; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', function(){ lb.classList.remove('open'); lbimg.src=''; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ lb.classList.remove('open'); } });
+})();
+</script>
+</body>
+</html>
