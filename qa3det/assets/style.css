@@ -63,3 +63,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
 .tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}
 .tbl th{background:var(--blush);font-weight:700}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
+
+.card.off{opacity:.62}
+.card.off .price{color:#a33}
+.buy.off{background:#cfc7c2;color:#fff;cursor:default;display:block;text-align:center;border-radius:12px;padding:10px;font-weight:800;font-size:14px}
+.tag.off{background:#fdeceb;border-color:#f2c9c5;color:#a33}
+.formoff{background:#fff;border:1px dashed #f2c9c5;border-radius:16px;padding:16px;color:#8f3b30;font-weight:700;font-size:14.5px;line-height:1.6}
