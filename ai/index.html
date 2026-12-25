@@ -94,6 +94,32 @@
   .pick-badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:0 0 auto}
   .pick-name{margin:0; font-size:15px; font-weight:700}
   .pick-why{margin:2px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5}
+  .chat{margin-top:14px; padding:14px}
+  .chat h2{margin:0 0 8px}
+  .chat .hint{font-size:12.5px; color:var(--muted); margin:0 0 10px; line-height:1.6}
+  .chat .hint.small{font-size:11.5px; margin:8px 0 0}
+  .chat .warn{font-size:12px; margin:10px 0 0; padding:9px 11px; border-radius:10px; background:var(--soft); color:var(--text); line-height:1.6}
+  .chat input[type="password"]{
+    width:100%; border:1px solid var(--line); background:var(--card-2); color:var(--text);
+    border-radius:12px; padding:11px 13px; font-family:inherit; font-size:15px; outline:none;
+  }
+  .chat input[type="password"]:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--soft)}
+  #chatLog{display:flex; flex-direction:column; gap:9px; max-height:52vh; overflow-y:auto; padding:2px 0 10px}
+  .msg{max-width:86%; padding:10px 13px; border-radius:14px; font-size:14.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word}
+  .msg.user{align-self:flex-start; background:var(--accent); color:var(--accent-ink); border-bottom-right-radius:5px}
+  .msg.bot{align-self:flex-end; background:var(--card-2); border:1px solid var(--line); border-bottom-left-radius:5px}
+  .msg.err{align-self:stretch; max-width:100%; background:transparent; border:1px dashed var(--line); color:var(--muted); font-size:13px}
+  .msg.thinking{color:var(--muted); font-style:normal}
+  .chat form{display:flex; gap:8px; align-items:flex-end; margin-top:4px}
+  .chat form textarea{
+    flex:1; min-height:44px; max-height:120px; border:1px solid var(--line); background:var(--card-2);
+    color:var(--text); border-radius:12px; padding:11px 13px; font-family:inherit; font-size:15px;
+    line-height:1.5; resize:none; outline:none;
+  }
+  .chat form textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--soft)}
+  .chat form button{flex:0 0 auto}
+  .chat-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:9px; font-size:11.5px; color:var(--muted)}
+  .linkish{background:none; border:0; color:var(--muted); font-family:inherit; font-size:11.5px; text-decoration:underline; cursor:pointer; padding:4px}
   .chips{display:flex; gap:7px; flex-wrap:wrap; margin-top:11px}
   .chip{
     border:1px solid var(--line); background:var(--card-2); color:var(--text); border-radius:999px;
@@ -198,6 +224,32 @@
       <div class="row">
         <button class="btn wide" id="pickOpen" type="button">افتح ChatGPT</button>
         <button class="btn sm ghost" id="pickSave" type="button">احفظه</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card chat" id="chatCard">
+    <h2 class="sec">الشات الذكي</h2>
+
+    <div id="chatSetup">
+      <p class="hint">الشات ده بيشتغل بمفتاح Gemini المجاني من جوجل. المفتاح بيتحفظ على جهازك انت بس، ومش بيتبعت لأي مكان غير جوجل، ومش موجود في كود الصفحة.</p>
+      <input type="password" id="keyInput" placeholder="الصق مفتاح Gemini هنا (بيبدأ بـ AIza…)" autocomplete="off" spellcheck="false">
+      <div class="row" style="margin-top:9px">
+        <button class="btn wide" id="keySave" type="button">حفظ المفتاح وابدأ</button>
+      </div>
+      <p class="warn">تنبيه: النسخة المجانية من Gemini بتستخدم المحتوى لتحسين منتجات جوجل — متكتبش فيها حاجة خاصة.</p>
+      <p class="hint small">هات المفتاح من aistudio.google.com ← Get API key (مجاني ومحتاجش كارت بنكي).</p>
+    </div>
+
+    <div id="chatBox" hidden>
+      <div id="chatLog"></div>
+      <form id="chatForm">
+        <textarea id="chatInput" rows="1" placeholder="اكتب رسالتك…"></textarea>
+        <button class="btn" type="submit" id="chatSend">ابعت</button>
+      </form>
+      <div class="chat-foot">
+        <span id="chatModel">gemini-3.8-flash</span>
+        <button class="linkish" id="keyForget" type="button">امسح المفتاح</button>
       </div>
     </div>
   </section>
@@ -685,10 +737,166 @@
     toast("اتحفظ في المكتبة");
   });
 
+  /* ---------- الشات الذكي (Gemini بمفتاح المستخدم) ---------- */
+  var KEY_STORE = "aihub_gemini_key";
+  var MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+  var API = "https://generativelanguage.googleapis.com/v1beta/models/";
+
+  var chatSetup = document.getElementById("chatSetup");
+  var chatBox = document.getElementById("chatBox");
+  var keyInput = document.getElementById("keyInput");
+  var keySave = document.getElementById("keySave");
+  var keyForget = document.getElementById("keyForget");
+  var chatLog = document.getElementById("chatLog");
+  var chatForm = document.getElementById("chatForm");
+  var chatInput = document.getElementById("chatInput");
+  var chatSend = document.getElementById("chatSend");
+  var chatModelEl = document.getElementById("chatModel");
+
+  var history = [];
+  var busy = false;
+  var activeModel = MODELS[0];
+
+  function getKey(){ try { return localStorage.getItem(KEY_STORE) || ""; } catch(e){ return ""; } }
+  function setKey(k){ try { localStorage.setItem(KEY_STORE, k); } catch(e){} }
+  function dropKey(){ try { localStorage.removeItem(KEY_STORE); } catch(e){} }
+
+  function showChat(){
+    var has = !!getKey();
+    chatSetup.hidden = has;
+    chatBox.hidden = !has;
+    chatModelEl.textContent = activeModel;
+  }
+
+  function bubble(text, cls){
+    var d = document.createElement("div");
+    d.className = "msg " + cls;
+    d.textContent = text;
+    chatLog.appendChild(d);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return d;
+  }
+
+  function fail(msg){ bubble(msg, "err"); }
+
+  keySave.addEventListener("click", function(){
+    var k = (keyInput.value || "").trim();
+    if (!k){ toast("الصق المفتاح الأول"); return; }
+    if (k.length < 20){ toast("المفتاح ده شكله مش كامل"); return; }
+    setKey(k);
+    keyInput.value = "";
+    showChat();
+    toast("المفتاح اتحفظ على الجهاز");
+  });
+
+  keyForget.addEventListener("click", function(){
+    dropKey();
+    history = [];
+    chatLog.textContent = "";
+    showChat();
+    toast("المفتاح اتمسح من الجهاز");
+  });
+
+  chatInput.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); chatForm.requestSubmit(); }
+  });
+
+  function friendlyError(status, body){
+    var msg = "";
+    try { msg = (JSON.parse(body).error.message || ""); } catch(e){ msg = body || ""; }
+    var low = msg.toLowerCase();
+    if (status === 400 && (low.indexOf("api key") !== -1 || low.indexOf("invalid") !== -1)){
+      return "المفتاح غلط أو مش شغال. امسح المفتاح من تحت وجيب واحد جديد من AI Studio.";
+    }
+    if (status === 401 || status === 403){
+      return "المفتاح مش مسموح له يستخدم الموديل ده. جرّب مفتاح تاني أو اتأكد إن المشروع مفعّل عليه Gemini API.";
+    }
+    if (status === 429){
+      return "الحصة المجانية خلصت دلوقتي. استنى دقيقة وجرب تاني — الحصة اليومية بترجع تاني بكرة.";
+    }
+    if (status === 404){
+      return "الموديل ده مش متاح للمفتاح بتاعك.";
+    }
+    if (status >= 500){
+      return "جوجل عندها مشكلة دلوقتي. جرب تاني بعد شوية.";
+    }
+    return "حصل خطأ (" + status + "): " + (msg || "من غير تفاصيل");
+  }
+
+  async function callModel(model, msgs, key){
+    var r = await fetch(API + model + ":generateContent?key=" + encodeURIComponent(key), {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        contents: msgs.map(function(m){ return { role: m.role, parts: [{ text: m.text }] }; }),
+        generationConfig: { temperature: 0.7, maxOutputTokens: 2048 }
+      })
+    });
+    var body = await r.text();
+    return { ok: r.ok, status: r.status, body: body };
+  }
+
+  function extractText(body){
+    try {
+      var d = JSON.parse(body);
+      var c = d.candidates && d.candidates[0];
+      if (!c) return "";
+      var parts = (c.content && c.content.parts) || [];
+      var out = parts.map(function(p){ return p.text || ""; }).join("");
+      if (!out && c.finishReason) return "[مفيش رد — " + c.finishReason + "]";
+      return out.trim();
+    } catch(e){ return ""; }
+  }
+
+  chatForm.addEventListener("submit", async function(e){
+    e.preventDefault();
+    if (busy) return;
+    var text = (chatInput.value || "").trim();
+    if (!text) return;
+    var key = getKey();
+    if (!key){ showChat(); toast("لازم مفتاح الأول"); return; }
+
+    busy = true; chatSend.disabled = true;
+    chatInput.value = "";
+    bubble(text, "user");
+    history.push({ role: "user", text: text });
+    var thinking = bubble("بيفكر…", "bot thinking");
+
+    var tried = 0, lastErr = "";
+    while (tried < MODELS.length){
+      var model = MODELS[tried];
+      try {
+        var res = await callModel(model, history, key);
+        if (res.ok){
+          var reply = extractText(res.body);
+          thinking.remove();
+          activeModel = model;
+          chatModelEl.textContent = model;
+          bubble(reply || "مفيش رد فاضي من الموديل.", "bot");
+          history.push({ role: "model", text: reply || "" });
+          busy = false; chatSend.disabled = false;
+          return;
+        }
+        if (res.status === 404 && tried < MODELS.length - 1){ tried++; continue; }
+        thinking.remove();
+        fail(friendlyError(res.status, res.body));
+        busy = false; chatSend.disabled = false;
+        return;
+      } catch (err){
+        lastErr = err && err.message ? err.message : String(err);
+        break;
+      }
+    }
+    thinking.remove();
+    fail("مش قادر أوصل لجوجل. اتأكد من النت وجرب تاني." + (lastErr ? "" : ""));
+    busy = false; chatSend.disabled = false;
+  });
+
   /* ---------- تشغيل ---------- */
   renderTools();
   loadPrompts();
   renderPrompts();
+  showChat();
 })();
 </script>
 </body>
