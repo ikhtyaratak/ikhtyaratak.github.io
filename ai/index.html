@@ -78,6 +78,28 @@
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
     box-shadow:var(--shadow); padding:14px;
   }
+  .smart{padding:13px 14px 14px}
+  .smart-label{display:block; font-size:12.5px; color:var(--muted); font-weight:600; margin-bottom:8px}
+  .smart textarea{
+    width:100%; border:1px solid var(--line); background:var(--card-2); color:var(--text);
+    border-radius:12px; padding:11px 13px; font-family:inherit; font-size:15px; line-height:1.55;
+    resize:vertical; min-height:66px; outline:none;
+  }
+  .smart textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--soft)}
+  .smart .row{margin-top:9px}
+  .pick{margin-top:12px; border-top:1px dashed var(--line); padding-top:12px}
+  .pick-head{display:flex; align-items:center; gap:10px}
+  .pick-badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:0 0 auto}
+  .pick-name{margin:0; font-size:15px; font-weight:700}
+  .pick-why{margin:2px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5}
+  .chips{display:flex; gap:7px; flex-wrap:wrap; margin-top:11px}
+  .chip{
+    border:1px solid var(--line); background:var(--card-2); color:var(--text); border-radius:999px;
+    padding:7px 12px; font-size:12.5px; font-family:inherit; cursor:pointer;
+    display:inline-flex; align-items:center; gap:6px; min-height:34px;
+  }
+  .chip[aria-pressed="true"]{border-color:var(--accent); background:var(--soft); font-weight:700}
+  .chip .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
   form.add{display:flex; flex-direction:column; gap:9px}
   form.add input[type="text"], form.add textarea{
     width:100%; border:1px solid var(--line); background:var(--card-2); color:var(--text);
@@ -153,7 +175,33 @@
 
 <main class="wrap">
 
+  <section class="card smart" id="smartCard">
+    <form id="smartForm" autocomplete="off">
+      <label class="smart-label" for="smartText">اكتب اللي عايزه… وأنا أختار لك الأداة</label>
+      <textarea id="smartText" rows="2" maxlength="1200" placeholder="مثال: عايز بوستر إعلان لمحل ملابس"></textarea>
+      <div class="row">
+        <button class="btn wide" type="submit">شوف الأداة المناسبة</button>
+      </div>
+    </form>
+
+    <div class="pick" id="pick" hidden>
+      <div class="pick-head">
+        <span class="pick-badge" id="pickBadge">GPT</span>
+        <div style="min-width:0">
+          <p class="pick-name" id="pickName">ChatGPT</p>
+          <p class="pick-why" id="pickWhy"></p>
+        </div>
+      </div>
+      <div class="chips" id="pickAlts"></div>
+      <div class="row">
+        <button class="btn wide" id="pickOpen" type="button">افتح ChatGPT</button>
+        <button class="btn sm ghost" id="pickSave" type="button">احفظه</button>
+      </div>
+    </div>
+  </section>
+
   <section id="toolsSection">
+    <h2 class="sec">أو اختار الأداة بنفسك</h2>
     <div id="toolGroups"></div>
     <div class="empty" id="noTools" style="display:none">مفيش أداة بالاسم ده</div>
   </section>
@@ -500,6 +548,140 @@
       toast(direct ? ("فتحت " + tool.name) : ("افتح " + tool.name + " وانسخ البرومبت من المكتبة"));
     });
   }
+
+  /* ---------- المصنّف الذكي (من غير أي API) ---------- */
+  var RULES = [
+    { key:"image", pick:"ideogram", alts:["ideogram","leonardo","canva"],
+      note:"Ideogram أحسن واحد في النصوص اللي جوه الصورة، وLeonardo للرسم الواقعي.",
+      words:["صورة","صور","تصميم","ديزاين","لوجو","شعار","بوستر","بوست","بانر","رسم","اعلان","ثمبنيل","غلاف","هوية","image","img","logo","design","poster","banner","thumbnail","picture","draw","art"] },
+    { key:"video", pick:"runway", alts:["runway","canva","suno"],
+      note:"Runway متخصص في توليد الفيديو والمونتاج بالذكاء الاصطناعي.",
+      words:["فيديو","فيديوهات","مقطع","ريلز","ريل","موشن","انيميشن","تحريك","video","reel","clip","animation","motion","footage"] },
+    { key:"music", pick:"suno", alts:["suno","elevenlabs"],
+      note:"Suno بيعمل أغنية كاملة (كلام + موسيقى) من وصف واحد.",
+      words:["اغنية","اغاني","موسيقي","لحن","الحان","غنا","song","music","beat","melody","lyrics","كلمات اغنية"] },
+    { key:"voice", pick:"elevenlabs", alts:["elevenlabs","suno"],
+      note:"ElevenLabs أحسن صوت بشري طبيعي (تعليق صوتي وقراءة).",
+      words:["صوت","تعليق صوتي","فويس","نطق","قراءة","تسجيل","voice","audio","tts","narration","podcast","بودكاست","دبلجة"] },
+    { key:"research", pick:"perplexity", alts:["perplexity","chatgpt","gemini"],
+      note:"Perplexity بيرجع بمصادر ولينكات حديثة، مش كلام من دماغه.",
+      words:["بحث","ابحث","مصادر","مصدر","دور علي","دور لي","احدث","معلومات","احصائيات","دراسة","مقارنة","اسعار","research","search","sources","latest","compare","statistics","news","اخبار"] },
+    { key:"code", pick:"claude", alts:["claude","deepseek","chatgpt"],
+      note:"Claude قوي في الكود وشرح الأخطاء خطوة بخطوة (وDeepSeek بديل كويس).",
+      words:["كود","برمجة","برمج","بايثون","جافا","جافاسكريبت","ايرور","خطا","دالة","سكربت","code","python","javascript","html","css","bug","error","function","script","sql","regex","api","تطبيق"] },
+    { key:"write", pick:"claude", alts:["claude","chatgpt","gemini"],
+      note:"Claude أحسن في الكتابة الطويلة والصياغة المرتبة.",
+      words:["مقال","مقالة","تقرير","رسالة","ايميل","سيرة","كتابة","اكتب","صياغة","محتوى","سكريبت","article","essay","report","email","write","draft","content","تلخيص","لخص"] },
+    { key:"general", pick:"chatgpt", alts:["chatgpt","gemini","claude"],
+      note:"سؤال عام — ChatGPT أسرع رد وأشهر واحد.",
+      words:[] }
+  ];
+
+  function norm(s){
+    return (s || "").toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه");
+  }
+
+  function classify(text){
+    var t = norm(text);
+    var best = null, bestScore = 0, bestHits = [];
+    RULES.forEach(function(r){
+      var hits = [], score = 0;
+      r.words.forEach(function(w){
+        var nw = norm(w);
+        if (nw && t.indexOf(nw) !== -1){ hits.push(w); score += nw.length; }
+      });
+      if (score > bestScore){ best = r; bestScore = score; bestHits = hits; }
+    });
+    if (!best){ best = RULES[RULES.length - 1]; bestHits = []; }
+    return { rule: best, hits: bestHits };
+  }
+
+  function toolById(id){
+    var found = null;
+    allTools().forEach(function(t){ if (t.id === id) found = t; });
+    return found;
+  }
+
+  var smartForm = document.getElementById("smartForm");
+  var smartText = document.getElementById("smartText");
+  var pickEl = document.getElementById("pick");
+  var pickBadge = document.getElementById("pickBadge");
+  var pickName = document.getElementById("pickName");
+  var pickWhy = document.getElementById("pickWhy");
+  var pickAlts = document.getElementById("pickAlts");
+  var pickOpen = document.getElementById("pickOpen");
+  var pickSave = document.getElementById("pickSave");
+
+  var smartState = { text:"", rule:null, tool:null };
+
+  function renderPick(){
+    var tool = smartState.tool, rule = smartState.rule;
+    if (!tool || !rule) return;
+    pickEl.hidden = false;
+    pickBadge.textContent = tool.badge;
+    pickBadge.style.background = tool.color;
+    pickName.textContent = tool.name;
+    var why = (smartState.hits && smartState.hits.length)
+      ? ("اخترتها لأنك قلت: " + smartState.hits.slice(0,3).join("، ") + ". ")
+      : "";
+    pickWhy.textContent = why + rule.note;
+    pickOpen.textContent = "افتح " + tool.name;
+
+    pickAlts.textContent = "";
+    rule.alts.forEach(function(id){
+      var t = toolById(id);
+      if (!t) return;
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip";
+      chip.setAttribute("aria-pressed", t.id === tool.id ? "true" : "false");
+      var dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.background = t.color;
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(t.name));
+      chip.addEventListener("click", function(){
+        smartState.tool = t;
+        renderPick();
+      });
+      pickAlts.appendChild(chip);
+    });
+
+    var more = document.createElement("button");
+    more.type = "button";
+    more.className = "chip";
+    more.textContent = "أداة تانية…";
+    more.addEventListener("click", function(){
+      openSheet({ text: smartState.text });
+    });
+    pickAlts.appendChild(more);
+  }
+
+  smartForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = (smartText.value || "").trim();
+    if (!text){ toast("اكتب الأول إيه اللي عايزه"); smartText.focus(); return; }
+    var res = classify(text);
+    smartState = { text: text, rule: res.rule, tool: toolById(res.rule.pick), hits: res.hits };
+    renderPick();
+    pickEl.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  });
+
+  pickOpen.addEventListener("click", function(){
+    if (!smartState.tool) return;
+    launch(smartState.tool, { text: smartState.text });
+  });
+
+  pickSave.addEventListener("click", function(){
+    if (!smartState.text) return;
+    prompts.unshift({ id: uid(), name: "", text: smartState.text, at: Date.now() });
+    savePrompts(); renderPrompts();
+    toast("اتحفظ في المكتبة");
+  });
 
   /* ---------- تشغيل ---------- */
   renderTools();
