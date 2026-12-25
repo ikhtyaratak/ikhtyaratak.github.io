@@ -739,7 +739,9 @@
 
   /* ---------- الشات الذكي (Gemini بمفتاح المستخدم) ---------- */
   var KEY_STORE = "aihub_gemini_key";
-  var MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+  // الموديلات اللي بترد فعلاً على الفري تير (اتأكدت منها بمفتاح حقيقي)
+  var MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+  var MODEL_TIMEOUT = 20000;
   var API = "https://generativelanguage.googleapis.com/v1beta/models/";
 
   var chatSetup = document.getElementById("chatSetup");
@@ -823,17 +825,39 @@
     return "حصل خطأ (" + status + "): " + (msg || "من غير تفاصيل");
   }
 
-  async function callModel(model, msgs, key){
+  async function callModel(model, msgs, key, signal){
     var r = await fetch(API + model + ":generateContent?key=" + encodeURIComponent(key), {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
         contents: msgs.map(function(m){ return { role: m.role, parts: [{ text: m.text }] }; }),
         generationConfig: { temperature: 0.7, maxOutputTokens: 2048 }
-      })
+      }),
+      signal: signal
     });
     var body = await r.text();
     return { ok: r.ok, status: r.status, body: body };
+  }
+
+  // بيجرب الموديلات بالترتيب: لو الأول مش موجود أو بيرجع خطأ سيرفر أو بيعلّق، بينتقل للي بعده
+  async function askWithFallback(msgs, key){
+    var last = { status: 0, body: "" };
+    for (var i = 0; i < MODELS.length; i++){
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, MODEL_TIMEOUT) : null;
+      try {
+        var res = await callModel(MODELS[i], msgs, key, ctrl ? ctrl.signal : undefined);
+        if (timer) clearTimeout(timer);
+        if (res.ok) return { ok: true, model: MODELS[i], text: extractText(res.body) };
+        last = res;
+        if (res.status === 400 || res.status === 401 || res.status === 403) return { ok: false, status: res.status, body: res.body };
+        // 404 / 429 / 5xx → جرب الموديل اللي بعده
+      } catch (err){
+        if (timer) clearTimeout(timer);
+        last = { status: 0, body: (err && err.name === "AbortError") ? "timeout" : String((err && err.message) || err) };
+      }
+    }
+    return { ok: false, status: last.status, body: last.body };
   }
 
   function extractText(body){
@@ -862,33 +886,24 @@
     history.push({ role: "user", text: text });
     var thinking = bubble("بيفكر…", "bot thinking");
 
-    var tried = 0, lastErr = "";
-    while (tried < MODELS.length){
-      var model = MODELS[tried];
-      try {
-        var res = await callModel(model, history, key);
-        if (res.ok){
-          var reply = extractText(res.body);
-          thinking.remove();
-          activeModel = model;
-          chatModelEl.textContent = model;
-          bubble(reply || "مفيش رد فاضي من الموديل.", "bot");
-          history.push({ role: "model", text: reply || "" });
-          busy = false; chatSend.disabled = false;
-          return;
-        }
-        if (res.status === 404 && tried < MODELS.length - 1){ tried++; continue; }
-        thinking.remove();
-        fail(friendlyError(res.status, res.body));
-        busy = false; chatSend.disabled = false;
-        return;
-      } catch (err){
-        lastErr = err && err.message ? err.message : String(err);
-        break;
-      }
-    }
+    var res = await askWithFallback(history, key);
     thinking.remove();
-    fail("مش قادر أوصل لجوجل. اتأكد من النت وجرب تاني." + (lastErr ? "" : ""));
+
+    if (res.ok){
+      activeModel = res.model;
+      chatModelEl.textContent = res.model;
+      var reply = res.text || "مفيش رد فاضي من الموديل — جرب تصيغ السؤال بطريقة تانية.";
+      bubble(reply, "bot");
+      history.push({ role: "model", text: reply });
+    } else if (res.status === 0){
+      if (res.body === "timeout"){
+        fail("الرد اتأخر أكتر من " + Math.round(MODEL_TIMEOUT / 1000) + " ثانية. جرب تاني، ولو بتكرر جرّب رسالة أقصر.");
+      } else {
+        fail("مش قادر أوصل لجوجل. اتأكد من النت وجرب تاني.");
+      }
+    } else {
+      fail(friendlyError(res.status, res.body));
+    }
     busy = false; chatSend.disabled = false;
   });
 
