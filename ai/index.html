@@ -453,6 +453,12 @@
     sheetGrid.textContent = "";
     allTools().forEach(function(t){
       var card = toolCard(t);
+      if (t.q){
+        var tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "بياخد البرومبت";
+        card.appendChild(tag);
+      }
       card.addEventListener("click", function(e){
         e.preventDefault();
         launch(t, pendingPrompt);
@@ -476,22 +482,23 @@
 
   function launch(tool, p){
     var text = p ? p.text : "";
-    var url = tool.url;
-    if (text && tool.q){
-      url = tool.q + encodeURIComponent(text);
-    }
-    var w = window.open(url, "_blank", "noopener");
+    var direct = !!(text && tool.q);
+    var url = direct ? (tool.q + encodeURIComponent(text)) : tool.url;
+
+    // البرومبت بيتنسخ دايمًا، حتى لو الأداة بتاخده في اللينك، عشان مايضيعش لو اللينك اتلخبط
+    var copied = text ? copyText(text) : null;
+
+    var w = window.open(url, "_blank");
+    if (w) { try { w.opener = null; } catch(e){} }
     closeSheet();
-    if (text && !tool.q){
-      copyText(text).then(function(){
-        toast("الأداة دي مش بتاخد البرومبت في اللينك — البرومبت اتنسخ، الصقه هناك");
-      }).catch(function(){
-        toast("انسخ البرومبت من المكتبة والصقه في الأداة");
-      });
-    } else if (text && tool.q){
-      toast("فتحت " + tool.name + " بالبرومبت");
-    }
-    if (!w) toast("المتصفح منع فتح التاب — جرّب تاني");
+
+    if (!text) return;
+    copied.then(function(){
+      toast(direct ? ("فتحت " + tool.name + " — والبرومبت متنسخ كمان")
+                   : ("البرومبت اتنسخ — الصقه في " + tool.name));
+    }).catch(function(){
+      toast(direct ? ("فتحت " + tool.name) : ("افتح " + tool.name + " وانسخ البرومبت من المكتبة"));
+    });
   }
 
   /* ---------- تشغيل ---------- */
