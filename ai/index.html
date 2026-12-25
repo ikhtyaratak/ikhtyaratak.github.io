@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f16">
+<meta name="robots" content="noindex, nofollow">
+<title>أدوات الذكاء الاصطناعي في مكان واحد</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --card-2:#ffffff; --text:#131820; --muted:#67717f;
+    --line:#e4e7ec; --accent:#2f6bff; --accent-ink:#ffffff; --soft:#eef3ff;
+    --shadow:0 1px 2px rgba(16,24,40,.06), 0 6px 18px rgba(16,24,40,.05);
+    --radius:16px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0b0f16; --card:#141a24; --card-2:#111721; --text:#e9eef6; --muted:#94a2b6;
+    --line:#222c3a; --accent:#6f9dff; --accent-ink:#0b1220; --soft:#16213a;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 22px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"Segoe UI", Tahoma, "Noto Kufi Arabic", "Helvetica Neue", Arial, sans-serif;
+    font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 14px}
+  header{
+    position:sticky; top:0; z-index:20; backdrop-filter:saturate(180%) blur(12px);
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    border-bottom:1px solid var(--line);
+    padding:10px 0 8px;
+  }
+  .head-row{display:flex; align-items:center; gap:10px}
+  .brand{display:flex; align-items:center; gap:9px; min-width:0}
+  .brand-mark{
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#2f6bff,#7a5cff); color:#fff; font-weight:700; font-size:15px;
+    flex:0 0 auto;
+  }
+  h1{font-size:17px; margin:0; font-weight:700; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sub{font-size:11.5px; color:var(--muted); margin:1px 0 0}
+  .icon-btn{
+    margin-inline-start:auto; flex:0 0 auto; width:38px;height:38px;border-radius:12px;
+    border:1px solid var(--line); background:var(--card); color:var(--text); font-size:17px;
+    display:grid;place-items:center; cursor:pointer;
+  }
+  .icon-btn:active{transform:scale(.96)}
+  .search{
+    position:relative; margin-top:10px;
+  }
+  .search input{
+    width:100%; padding:11px 40px 11px 14px; border-radius:13px; border:1px solid var(--line);
+    background:var(--card); color:var(--text); font-size:15px; font-family:inherit; outline:none;
+  }
+  .search input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--soft)}
+  .search .mag{position:absolute; inset-inline-start:auto; inset-inline-end:13px; top:11px; color:var(--muted); font-size:15px; pointer-events:none}
+  main{padding-top:16px}
+  h2.sec{font-size:13px; color:var(--muted); font-weight:600; margin:18px 0 9px; letter-spacing:.2px}
+  h2.sec:first-child{margin-top:4px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(104px,1fr)); gap:9px}
+  .tool{
+    display:flex; flex-direction:column; align-items:center; gap:7px; text-align:center;
+    padding:13px 8px 11px; border-radius:var(--radius); background:var(--card);
+    border:1px solid var(--line); color:var(--text); text-decoration:none; box-shadow:var(--shadow);
+    transition:transform .12s ease, border-color .12s ease; min-height:96px; justify-content:center;
+  }
+  .tool:active{transform:scale(.97)}
+  .tool .badge{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    font-weight:700; font-size:14px; color:#fff; letter-spacing:.3px;
+  }
+  .tool .nm{font-size:12.5px; font-weight:600; line-height:1.25; word-break:break-word}
+  .tool .tag{font-size:10px; color:var(--muted)}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:14px;
+  }
+  form.add{display:flex; flex-direction:column; gap:9px}
+  form.add input[type="text"], form.add textarea{
+    width:100%; border:1px solid var(--line); background:var(--card-2); color:var(--text);
+    border-radius:12px; padding:11px 13px; font-family:inherit; font-size:15px; outline:none; resize:vertical;
+  }
+  form.add textarea{min-height:96px; line-height:1.55}
+  form.add input:focus, form.add textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--soft)}
+  .row{display:flex; gap:8px; align-items:center}
+  .btn{
+    border:0; border-radius:12px; padding:11px 16px; font-family:inherit; font-size:14.5px; font-weight:600;
+    background:var(--accent); color:var(--accent-ink); cursor:pointer; display:inline-flex; align-items:center;
+    gap:6px; justify-content:center; min-height:44px;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent; color:var(--text); border:1px solid var(--line); font-weight:600}
+  .btn.sm{padding:8px 12px; font-size:13px; min-height:38px; border-radius:10px}
+  .btn.wide{flex:1}
+  .plist{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+  .prompt{padding:13px 14px}
+  .prompt .pt{font-size:14.5px; white-space:pre-wrap; word-break:break-word; margin:0 0 10px; max-height:9.6em; overflow:hidden}
+  .prompt .pt.clamp{display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden}
+  .prompt .name{font-size:12px; font-weight:700; color:var(--accent); margin:0 0 5px}
+  .prompt .acts{display:flex; gap:7px; flex-wrap:wrap}
+  .prompt .acts .btn{flex:1 1 auto}
+  .prompt .del{color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:10px; padding:8px 11px; font-size:13px; cursor:pointer; font-family:inherit}
+  .empty{color:var(--muted); font-size:13.5px; text-align:center; padding:18px 8px; border:1px dashed var(--line); border-radius:var(--radius); margin-top:12px}
+  footer{margin-top:22px; text-align:center; color:var(--muted); font-size:11.5px; line-height:1.7}
+  #toast{
+    position:fixed; inset-inline:0; bottom:calc(18px + env(safe-area-inset-bottom)); display:flex; justify-content:center;
+    pointer-events:none; z-index:60; padding:0 16px;
+  }
+  #toast span{
+    background:#131820; color:#fff; font-size:13.5px; padding:10px 16px; border-radius:999px;
+    opacity:0; transform:translateY(8px); transition:opacity .18s ease, transform .18s ease; max-width:100%;
+  }
+  html[data-theme="dark"] #toast span{background:#e9eef6; color:#0b0f16}
+  #toast.show span{opacity:1; transform:none}
+  .sheet-wrap{
+    position:fixed; inset:0; z-index:70; display:none; align-items:flex-end; justify-content:center;
+    background:rgba(8,12,20,.45);
+  }
+  .sheet-wrap.open{display:flex}
+  .sheet{
+    width:100%; max-width:720px; background:var(--card); border-radius:20px 20px 0 0; padding:14px 14px calc(18px + env(safe-area-inset-bottom));
+    max-height:78vh; overflow:auto; border-top:1px solid var(--line);
+  }
+  .sheet h3{margin:2px 0 10px; font-size:14px; color:var(--muted); font-weight:600}
+  .sheet .grid{grid-template-columns:repeat(auto-fill, minmax(96px,1fr))}
+  .sheet .tool{min-height:84px; box-shadow:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <div style="min-width:0">
+          <h1>أدوات الذكاء الاصطناعي</h1>
+          <p class="sub">كل الأدوات ومكتبة برومبتات في صفحة واحدة</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="تغيير الوضع الليلي">🌙</button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="دوّر على أداة…" aria-label="بحث في الأدوات">
+      <span class="mag">🔍</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="toolsSection">
+    <div id="toolGroups"></div>
+    <div class="empty" id="noTools" style="display:none">مفيش أداة بالاسم ده</div>
+  </section>
+
+  <h2 class="sec">مكتبة البرومبتات</h2>
+  <form class="add card" id="addForm" autocomplete="off">
+    <input type="text" id="pName" placeholder="اسم البرومبت (اختياري)" maxlength="60">
+    <textarea id="pText" placeholder="اكتب البرومبت هنا…" required maxlength="6000"></textarea>
+    <div class="row">
+      <button class="btn wide" type="submit">حفظ البرومبت</button>
+    </div>
+  </form>
+
+  <div class="plist" id="plist"></div>
+  <div class="empty" id="pempty">لسه مفيش برومبتات محفوظة. اكتب أول واحد فوق وهيتحفظ على جهازك.</div>
+
+  <footer>
+    كل حاجة بتتحفظ على جهازك في المتصفح (localStorage) — مفيش حساب ولا سيرفر.<br>
+    البرومبت بيتنسخ تلقائيًا لما تفتح أداة مش بتدعم اللينك.
+  </footer>
+</main>
+
+<div id="toast"><span></span></div>
+
+<div class="sheet-wrap" id="sheetWrap">
+  <div class="sheet">
+    <h3>افتح البرومبت في أداة</h3>
+    <div class="grid" id="sheetGrid"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "aihub_prompts_v1";
+  var THEME_KEY = "aihub_theme";
+
+  /* ---------- الأدوات ---------- */
+  // q: true يعني الأداة بتقبل البرومبت في اللينك
+  var GROUPS = [
+    { name: "مساعدين المحادثة", tools: [
+      { id:"chatgpt",    name:"ChatGPT",    url:"https://chatgpt.com/",                    q:"https://chatgpt.com/?q=",              color:"#10a37f", badge:"GPT" },
+      { id:"gemini",     name:"Gemini",     url:"https://gemini.google.com/app",           color:"#4285f4", badge:"G" },
+      { id:"claude",     name:"Claude",     url:"https://claude.ai/new",                   q:"https://claude.ai/new?q=",             color:"#c96442", badge:"C" },
+      { id:"perplexity", name:"Perplexity", url:"https://www.perplexity.ai/",              q:"https://www.perplexity.ai/search?q=",  color:"#20808d", badge:"P" },
+      { id:"deepseek",   name:"DeepSeek",   url:"https://chat.deepseek.com/",              color:"#4d6bfe", badge:"DS" },
+      { id:"grok",       name:"Grok",       url:"https://grok.com/",                       q:"https://grok.com/?q=",                 color:"#1a1a1a", badge:"xAI" },
+      { id:"copilot",    name:"Copilot",    url:"https://copilot.microsoft.com/",          q:"https://copilot.microsoft.com/?q=",    color:"#2564cf", badge:"Co" },
+      { id:"mistral",    name:"Le Chat",    url:"https://chat.mistral.ai/chat",            q:"https://chat.mistral.ai/chat?q=",      color:"#fa520f", badge:"M" },
+      { id:"qwen",       name:"Qwen",       url:"https://chat.qwen.ai/",                   color:"#615ced", badge:"Q" },
+      { id:"kimi",       name:"Kimi",       url:"https://www.kimi.com/",                   color:"#1f6feb", badge:"K" },
+      { id:"metaai",     name:"Meta AI",    url:"https://www.meta.ai/",                    color:"#0064e0", badge:"MA" },
+      { id:"poe",        name:"Poe",        url:"https://poe.com/",                        color:"#5d3fd3", badge:"Po" },
+      { id:"you",        name:"You.com",    url:"https://you.com/",                        q:"https://you.com/search?q=",            color:"#7b61ff", badge:"Y" },
+      { id:"notebooklm", name:"NotebookLM", url:"https://notebooklm.google.com/",          color:"#0b8043", badge:"NL" },
+      { id:"aistudio",   name:"AI Studio",  url:"https://aistudio.google.com/",            color:"#1a73e8", badge:"AS" }
+    ]},
+    { name: "صوت وصورة وفيديو", tools: [
+      { id:"suno",       name:"Suno",       url:"https://suno.com/create",                 color:"#111827", badge:"Su" },
+      { id:"elevenlabs", name:"ElevenLabs", url:"https://elevenlabs.io/app/speech-synthesis", color:"#0f0f0f", badge:"EL" },
+      { id:"ideogram",   name:"Ideogram",   url:"https://ideogram.ai/",                    color:"#e8562a", badge:"Id" },
+      { id:"leonardo",   name:"Leonardo",   url:"https://app.leonardo.ai/",                color:"#6b46ff", badge:"Le" },
+      { id:"runway",     name:"Runway",     url:"https://app.runwayml.com/",               color:"#0d9488", badge:"Rw" },
+      { id:"canva",      name:"Canva",      url:"https://www.canva.com/",                  color:"#00c4cc", badge:"Cv" }
+    ]}
+  ];
+
+  function allTools(){
+    var out = [];
+    GROUPS.forEach(function(g){ g.tools.forEach(function(t){ out.push(t); }); });
+    return out;
+  }
+
+  /* ---------- عناصر ---------- */
+  var toolGroupsEl = document.getElementById("toolGroups");
+  var noToolsEl = document.getElementById("noTools");
+  var qEl = document.getElementById("q");
+  var plistEl = document.getElementById("plist");
+  var pemptyEl = document.getElementById("pempty");
+  var addForm = document.getElementById("addForm");
+  var pName = document.getElementById("pName");
+  var pText = document.getElementById("pText");
+  var toastEl = document.getElementById("toast");
+  var sheetWrap = document.getElementById("sheetWrap");
+  var sheetGrid = document.getElementById("sheetGrid");
+  var themeBtn = document.getElementById("themeBtn");
+
+  /* ---------- الوضع الليلي ---------- */
+  function applyTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    themeBtn.textContent = (t === "dark") ? "☀️" : "🌙";
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "dark" ? "#0b0f16" : "#f5f6f8");
+  }
+  (function initTheme(){
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+    if (!saved) {
+      saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+    applyTheme(saved);
+  })();
+  themeBtn.addEventListener("click", function(){
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+  });
+
+  /* ---------- توست ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.firstElementChild.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2000);
+  }
+
+  /* ---------- رسم الأدوات ---------- */
+  function toolCard(t){
+    var a = document.createElement("a");
+    a.className = "tool";
+    a.href = t.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("data-name", (t.name + " " + t.badge + " " + t.id).toLowerCase());
+    var b = document.createElement("div");
+    b.className = "badge";
+    b.style.background = t.color;
+    b.textContent = t.badge;
+    var n = document.createElement("div");
+    n.className = "nm";
+    n.textContent = t.name;
+    a.appendChild(b); a.appendChild(n);
+    return a;
+  }
+
+  function renderTools(){
+    toolGroupsEl.textContent = "";
+    GROUPS.forEach(function(g){
+      var h = document.createElement("h2");
+      h.className = "sec";
+      h.textContent = g.name;
+      var grid = document.createElement("div");
+      grid.className = "grid";
+      g.tools.forEach(function(t){ grid.appendChild(toolCard(t)); });
+      toolGroupsEl.appendChild(h);
+      toolGroupsEl.appendChild(grid);
+    });
+  }
+
+  function filterTools(){
+    var term = (qEl.value || "").trim().toLowerCase();
+    var shown = 0;
+    var headings = toolGroupsEl.querySelectorAll("h2.sec");
+    var grids = toolGroupsEl.querySelectorAll(".grid");
+    for (var i = 0; i < grids.length; i++){
+      var cards = grids[i].querySelectorAll(".tool");
+      var groupVisible = 0;
+      for (var j = 0; j < cards.length; j++){
+        var name = cards[j].getAttribute("data-name") || "";
+        var hit = !term || name.indexOf(term) !== -1;
+        cards[j].style.display = hit ? "" : "none";
+        if (hit) { groupVisible++; shown++; }
+      }
+      headings[i].style.display = groupVisible ? "" : "none";
+      grids[i].style.display = groupVisible ? "" : "none";
+    }
+    noToolsEl.style.display = shown ? "none" : "";
+  }
+  qEl.addEventListener("input", filterTools);
+
+  /* ---------- مكتبة البرومبتات ---------- */
+  var prompts = [];
+
+  function loadPrompts(){
+    var raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch(e){}
+    if (raw === null){
+      prompts = [
+        { id: uid(), name: "شرح مبسط", text: "اشرحلي الموضوع ده ببساطة كأني مش متخصص، بمثال من الحياة اليومية، وفي الآخر لخصه في ٣ نقط.", at: Date.now() },
+        { id: uid(), name: "تحسين كتابة", text: "حسّن النص ده وخليه واضح ومختصر ولغته طبيعية، من غير كلام زيادة. اكتب النسخة النهائية بس:\n\n", at: Date.now() },
+        { id: uid(), name: "أفكار محتوى", text: "اقترحلي ١٠ أفكار محتوى قصيرة عن [الموضوع] تناسب ريلز/تيك توك، وكل فكرة في سطر واحد مع هوك أول ٣ ثواني.", at: Date.now() }
+      ];
+      savePrompts();
+      return;
+    }
+    try { prompts = JSON.parse(raw) || []; } catch(e){ prompts = []; }
+    if (!Array.isArray(prompts)) prompts = [];
+  }
+
+  function savePrompts(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(prompts)); }
+    catch(e){ toast("المتصفح مش سامح بالحفظ"); }
+  }
+
+  function uid(){
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function renderPrompts(){
+    plistEl.textContent = "";
+    pemptyEl.style.display = prompts.length ? "none" : "";
+    prompts.forEach(function(p){
+      var card = document.createElement("div");
+      card.className = "card prompt";
+
+      if (p.name){
+        var nm = document.createElement("p");
+        nm.className = "name";
+        nm.textContent = p.name;
+        card.appendChild(nm);
+      }
+
+      var body = document.createElement("p");
+      body.className = "pt clamp";
+      body.textContent = p.text;
+      body.title = "اضغط لعرض البرومبت كامل";
+      body.addEventListener("click", function(){
+        body.classList.toggle("clamp");
+      });
+      card.appendChild(body);
+
+      var acts = document.createElement("div");
+      acts.className = "acts";
+
+      var copyBtn = document.createElement("button");
+      copyBtn.className = "btn sm ghost";
+      copyBtn.type = "button";
+      copyBtn.textContent = "انسخ";
+      copyBtn.addEventListener("click", function(){
+        copyText(p.text).then(function(){ toast("البرومبت اتنسخ"); })
+                        .catch(function(){ toast("مقدرتش أنسخ، افتح البرومبت وانسخه بنفسك"); });
+      });
+
+      var openBtn = document.createElement("button");
+      openBtn.className = "btn sm";
+      openBtn.type = "button";
+      openBtn.textContent = "افتح في أداة";
+      openBtn.addEventListener("click", function(){ openSheet(p); });
+
+      var delBtn = document.createElement("button");
+      delBtn.className = "del";
+      delBtn.type = "button";
+      delBtn.textContent = "حذف";
+      delBtn.addEventListener("click", function(){
+        if (!confirm("تحذف البرومبت ده؟")) return;
+        prompts = prompts.filter(function(x){ return x.id !== p.id; });
+        savePrompts(); renderPrompts(); toast("البرومبت اتحذف");
+      });
+
+      acts.appendChild(copyBtn);
+      acts.appendChild(openBtn);
+      acts.appendChild(delBtn);
+      card.appendChild(acts);
+      plistEl.appendChild(card);
+    });
+  }
+
+  addForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = (pText.value || "").trim();
+    if (!text){ pText.focus(); return; }
+    prompts.unshift({ id: uid(), name: (pName.value || "").trim(), text: text, at: Date.now() });
+    savePrompts();
+    pName.value = ""; pText.value = "";
+    renderPrompts();
+    toast("البرومبت اتحفظ");
+  });
+
+  /* ---------- النسخ ---------- */
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error("copy failed"));
+      } catch(err){ reject(err); }
+    });
+  }
+
+  /* ---------- اختيار الأداة وفتح البرومبت ---------- */
+  var pendingPrompt = null;
+
+  function openSheet(p){
+    pendingPrompt = p;
+    sheetGrid.textContent = "";
+    allTools().forEach(function(t){
+      var card = toolCard(t);
+      card.addEventListener("click", function(e){
+        e.preventDefault();
+        launch(t, pendingPrompt);
+      });
+      sheetGrid.appendChild(card);
+    });
+    sheetWrap.classList.add("open");
+  }
+
+  function closeSheet(){
+    sheetWrap.classList.remove("open");
+    pendingPrompt = null;
+  }
+
+  sheetWrap.addEventListener("click", function(e){
+    if (e.target === sheetWrap) closeSheet();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeSheet();
+  });
+
+  function launch(tool, p){
+    var text = p ? p.text : "";
+    var url = tool.url;
+    if (text && tool.q){
+      url = tool.q + encodeURIComponent(text);
+    }
+    var w = window.open(url, "_blank", "noopener");
+    closeSheet();
+    if (text && !tool.q){
+      copyText(text).then(function(){
+        toast("الأداة دي مش بتاخد البرومبت في اللينك — البرومبت اتنسخ، الصقه هناك");
+      }).catch(function(){
+        toast("انسخ البرومبت من المكتبة والصقه في الأداة");
+      });
+    } else if (text && tool.q){
+      toast("فتحت " + tool.name + " بالبرومبت");
+    }
+    if (!w) toast("المتصفح منع فتح التاب — جرّب تاني");
+  }
+
+  /* ---------- تشغيل ---------- */
+  renderTools();
+  loadPrompts();
+  renderPrompts();
+})();
+</script>
+</body>
+</html>
