@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Paws — كتاب تلوين ٤٨ رسمة | اختياراتك</title>
+<meta name="description" content="كتاب تلوين Cozy Paws: ٤٨ رسمة كبيرة سهلة بخطوط تخينة، نسخة PDF جاهزة للطبع. ٩٩ ج.م — الدفع إنستاباي أو أورنج كاش.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF5EA; --paper:#FFFDF8; --brown:#3F2E24; --brown-soft:#6B5445;
+    --terra:#C1663B; --terra-dark:#A5532D; --line:#E7DCC8; --green:#2F7D5B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--brown);
+    font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  header.top{background:var(--paper);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .brand{font-weight:800;font-size:19px;letter-spacing:0}
+  .brand span{color:var(--terra)}
+  .top-cta{background:var(--terra);color:#fff;text-decoration:none;font-weight:600;font-size:14px;
+    padding:9px 16px;border-radius:999px}
+
+  .hero{padding-block:34px 10px}
+  .hero-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:34px;align-items:center}
+  .hero-grid > *{min-width:0}
+  .cover-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;
+    box-shadow:0 12px 30px rgba(63,46,36,.10)}
+  .cover-card img{width:100%;display:block;border-radius:8px}
+  .badge{display:inline-block;background:#F3E4D2;color:var(--terra-dark);font-size:13px;font-weight:600;
+    padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:40px;line-height:1.25;margin:0 0 10px;font-weight:800}
+  h1 small{display:block;font-size:19px;font-weight:600;color:var(--brown-soft);margin-top:8px}
+  .lead{font-size:17px;color:var(--brown-soft);margin:0 0 18px}
+  .price-row{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+  .price{font-size:38px;font-weight:800;color:var(--terra-dark)}
+  .price-note{font-size:14px;color:var(--brown-soft)}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px;font-size:16px}
+  .btn-main{background:var(--terra);color:#fff}
+  .btn-ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown);padding:12.5px 22px}
+
+  section{padding:34px 0}
+  h2{font-size:26px;margin:0 0 6px;font-weight:800}
+  .sub{color:var(--brown-soft);margin:0 0 20px;font-size:15px}
+
+  .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .spec{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .spec b{display:block;font-size:22px;color:var(--terra-dark)}
+  .spec span{font-size:13.5px;color:var(--brown-soft)}
+
+  .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .samples img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:12px}
+  ol.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
+  ol.steps li::before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;background:var(--terra);
+    color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  ol.steps b{display:block}
+
+  .pay{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .pay-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .pay-row:last-child{border-bottom:0}
+  .pay-row b{font-weight:700}
+  .num{font-family:"Cairo",monospace;font-weight:800;letter-spacing:.5px;direction:ltr;display:inline-block}
+  .warn{margin-top:14px;background:#F6EFE3;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+    font-size:14px;color:var(--brown-soft)}
+
+  details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+  details summary{cursor:pointer;font-weight:700}
+  details p{margin:10px 0 0;color:var(--brown-soft);font-size:15px}
+
+  .final{background:var(--brown);color:#F7EEE0;border-radius:18px;padding:30px 24px;text-align:center}
+  .final h2{color:#fff;margin-bottom:8px}
+  .final p{color:#E4D5C2;margin:0 0 18px}
+  .final .btn-main{background:var(--terra);color:#fff}
+
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:22px 0 34px;font-size:13.5px;color:var(--brown-soft);text-align:center}
+
+  .sticky{display:none}
+  @media(max-width:760px){
+    .hero-grid{display:block}
+    .cover-card{max-width:280px;margin:0 auto 22px}
+    h1{font-size:29px}
+    .hero{padding-block:22px 10px}
+    h1 small{font-size:16px}
+    .price{font-size:32px}
+    .specs{grid-template-columns:repeat(2,1fr)}
+    .samples{grid-template-columns:repeat(2,1fr)}
+    .samples img:nth-child(3){display:none}
+    .sticky{display:block;position:fixed;inset-inline:0;bottom:0;background:var(--paper);
+      border-top:1px solid var(--line);padding:10px 14px;z-index:9}
+    .sticky .btn{width:100%;text-align:center}
+    body{padding-bottom:78px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">اختياراتك <span>·</span> كتب</div>
+    <a class="top-cta" id="ctaTop" href="https://m.me/61596099963103">اطلب على ماسنجر</a>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div class="cover-card"><img src="cover.png" alt="غلاف كتاب تلوين Cozy Paws"></div>
+    <div>
+      <div class="badge">نسخة PDF — توصلك على طول</div>
+      <h1>Cozy Paws
+        <small>كتاب تلوين ٤٨ رسمة كبيرة وسهلة</small>
+      </h1>
+      <p class="lead">رسومات حيوانات لطيفة — قطط وكلاب وأرانب ودببة وقنافذ وثعالب — بخطوط تخينة ومساحات واسعة، رسمة واحدة في كل صفحة.
+        مريّح للأيد ومش محتاج خبرة — مناسب للكبار اللي بيحبوا يفصلوا دماغهم شوية.</p>
+      <div class="price-row">
+        <div class="price"><span class="js-price">٩٩</span> ج.م</div>
+        <div class="price-note">النسخة كاملة PDF</div>
+      </div>
+      <div class="btns">
+        <a class="btn btn-main" id="ctaHero" href="https://m.me/61596099963103">اطلب دلوقتي</a>
+        <a class="btn btn-ghost" href="#how">إزاي تشتري؟</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2>جوه الكتاب</h2>
+    <p class="sub">٤٨ تصميم + صفحة فاضية ورا كل رسمة عشان الألوان ما تسرّبش. ورق أبيض وأسود بجودة ٣٠٠ dpi.</p>
+    <div class="specs">
+      <div class="spec"><b>٤٨</b><span>رسمة مختلفة</span></div>
+      <div class="spec"><b>٩٦</b><span>صفحة في الملف</span></div>
+      <div class="spec"><b dir="ltr">8.5×11</b><span>بوصة — يطبع على A4</span></div>
+      <div class="spec"><b>٣٠٠</b><span>dpi جودة طبع</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>لمحة من الداخل</h2>
+    <p class="sub">دي ٣ رسمات من الكتاب زي ما هي بالظبط.</p>
+    <div class="samples">
+      <img src="p1.png" alt="رسمة من داخل الكتاب ١" loading="lazy">
+      <img src="p2.png" alt="رسمة من داخل الكتاب ٢" loading="lazy">
+      <img src="p3.png" alt="رسمة من داخل الكتاب ٣" loading="lazy">
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>إزاي تشتري؟</h2>
+    <p class="sub">٣ خطوات وبس — الدفع بإنستاباي أو أورنج كاش.</p>
+    <ol class="steps">
+      <li><div><b>حوّل <span class="js-price">٩٩</span> ج.م</b>
+        على إنستاباي أو أورنج كاش على الرقم <span class="num">01271920277</span></div></li>
+      <li><div><b>ابعت صورة التحويل</b>
+        على رسايل صفحة اختياراتك على فيسبوك، ومعاها اسمك.</div></li>
+      <li><div><b>استلم الملف</b>
+        على واتساب أو إيميل — اللي تحبه — بعد ما نتأكد من التحويل.</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>الدفع</h2>
+    <div class="pay">
+      <div class="pay-row"><span>إنستاباي (InstaPay)</span><b class="num">01271920277</b></div>
+      <div class="pay-row"><span>أورنج كاش (Orange Cash)</span><b class="num">01271920277</b></div>
+      <div class="pay-row"><span>المبلغ</span><b><span class="js-price">٩٩</span> ج.م — مرة واحدة</b></div>
+      <div class="warn">إحنا مش بنطلب منك رقم كارت ولا أي بيانات بنكية، ولا بناخد بيانات كروت بأي شكل.
+        الدفع تحويل على الرقم اللي فوق وبس، وبعد التحويل بنبعت الملف.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>أسئلة سريعة</h2>
+    <details><summary>الكتاب مطبوع ولا ملف؟</summary>
+      <p>ملف PDF. تقدر تطبعه في أي مكتبة أو على طابعتك في البيت على ورق A4.</p></details>
+    <details><summary>ينفع ألوّن على الموبايل؟</summary>
+      <p>ينفع تطّلع الملف على تابلت وتلوّن بأبلكيشن رسم، بس أحلى نتيجة على ورق.</p></details>
+    <details><summary>بياخد وقت قد إيه لحد ما يوصلني؟</summary>
+      <p>بنبعت الملف بعد ما نتأكد من التحويل على طول، في نفس اليوم.</p></details>
+    <details><summary>ممكن أشوف رسمات أكتر قبل ما أدفع؟</summary>
+      <p>أيوه، ابعتلنا على رسايل الصفحة وهنبعتلك صور زيادة من جوه الكتاب.</p></details>
+  </section>
+
+  <section>
+    <div class="final">
+      <h2>جاهز تبدأ تلوّن؟</h2>
+      <p>٤٨ رسمة بـ <span class="js-price">٩٩</span> ج.م — ابعتلنا كلمة «كتاب» على ماسنجر الصفحة.</p>
+      <a class="btn btn-main" id="ctaBottom" href="https://m.me/61596099963103">اطلب على ماسنجر</a>
+    </div>
+  </section>
+</div>
+
+<footer>اختياراتك · كتاب Cozy Paws · نسخة PDF للاستخدام الشخصي</footer>
+
+<div class="sticky">
+  <a class="btn btn-main" href="https://m.me/61596099963103">اطلب — <span class="js-price">٩٩</span> ج.م</a>
+</div>
+
+<script>
+  /* السعر في مكان واحد — غيّره هنا بس */
+  var PRICE = 99;
+  var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  var ar = String(PRICE).replace(/\d/g, function(d){ return AR[+d]; });
+  document.querySelectorAll(".js-price").forEach(function(el){ el.textContent = ar; });
+</script>
+</body>
+</html>
